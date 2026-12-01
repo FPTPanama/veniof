@@ -6,21 +6,26 @@ export const page: PageContent = {
   sections: [
     {
       eyebrow: "Team",
-      title: "Engineers, operators and investors.",
+      title: "Engineers,\noperators and\ninvestors.",
       titleAs: "h1",
       paragraphs: [
         "VIOF's partners combine US graduate training and governance with decades of hands-on industrial experience in Venezuela, the United States and the Caribbean.",
       ],
-      variant: "navy",
+      variant: "navy" as const,
     },
     {
       eyebrow: "Heritage",
       title: "Six decades of building Venezuela's heavy industry.",
       titleAs: "h2",
+      variant: "light" as const,
+    },
+    {
       paragraphs: [
-        "VIOF grows out of a family industrial group that has worked in Venezuela for more than sixty years. Its companies fabricated steel structures for the Guri, Caruachi and Tocoma hydroelectric dams, bridges over the Orinoco, offshore platforms and pressure vessels for the country's major refineries. That history is why we know the assets, the people who run them and what it takes to bring them back.",
+        "VIOF grows out of a family industrial group that has worked in **Venezuela** for more than **sixty years**.",
+        "Its companies fabricated steel structures for the **Guri**, **Caruachi** and **Tocoma** hydroelectric dams, bridges over the **Orinoco**, offshore platforms and pressure vessels for the country's major refineries.",
+        "That history is why we know the assets, the people who run them and what it takes to bring them back.",
       ],
-      variant: "navy",
+      variant: "navy" as const,
     },
     {
       eyebrow: "Governance",

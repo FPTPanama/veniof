@@ -16,7 +16,7 @@ export const page: PageContent = {
     ctas: [
       { label: "Trabaje con nosotros", href: "partner" as const },
     ],
-    image: "/strategy/industria.webp",
+    image: "/strategy/obrero_dorado.webp",
     variant: "navy" as const,
   },
   {

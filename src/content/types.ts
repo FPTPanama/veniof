@@ -30,6 +30,8 @@ export type PrivacyCopy = {
 export type ContentLink = {
   label: string;
   href: PageKey;
+  /** Optional in-page anchor (e.g. first team member slug). */
+  hash?: string;
 };
 
 export type ContentCard = {
@@ -103,6 +105,8 @@ export type TeamMember = {
   imagePerfilSrc?: string;
   /** Home-grid portrait revealed on hover. */
   imageFrontSrc?: string;
+  /** Full-bleed team hero column portrait. */
+  imageHeroSrc?: string;
   paragraphs: string[];
   credentials: string[];
 };

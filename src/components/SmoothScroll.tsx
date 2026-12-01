@@ -105,23 +105,111 @@ export function SmoothScroll({ header, children }: Props) {
   }, []);
 
   useEffect(() => {
-    const smoother = smootherRef.current;
-    if (!smoother) return;
-
-    const hash = window.location.hash;
-    const frame = requestAnimationFrame(() => {
-      if (hash) {
-        const target = document.getElementById(decodeURIComponent(hash.slice(1)));
-        if (target) {
-          smoother.scrollTo(target, true, "top 120px");
-          return;
-        }
+    const scrollToTarget = (
+      target: HTMLElement | number,
+      animate: boolean,
+    ) => {
+      const smoother = smootherRef.current;
+      if (smoother) {
+        smoother.scrollTo(target, animate, "top 120px");
+        return;
       }
-      smoother.scrollTo(0, false);
-      smoother.refresh();
-    });
 
-    return () => cancelAnimationFrame(frame);
+      if (typeof target === "number") {
+        window.scrollTo({ top: target, behavior: animate ? "smooth" : "auto" });
+        return;
+      }
+
+      target.scrollIntoView({
+        behavior: animate ? "smooth" : "auto",
+        block: "start",
+      });
+    };
+
+    const scrollToHash = (animate: boolean) => {
+      const hash = window.location.hash;
+      if (!hash) {
+        const smoother = smootherRef.current;
+        if (smoother) {
+          smoother.scrollTo(0, false);
+          smoother.refresh();
+        }
+        return;
+      }
+
+      const target = document.getElementById(
+        decodeURIComponent(hash.slice(1)),
+      );
+      if (!target) return;
+      scrollToTarget(target, animate);
+    };
+
+    const normalizePath = (path: string) =>
+      path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+    const onSamePageHashClick = (event: MouseEvent) => {
+      if (
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const anchor = (event.target as Element | null)?.closest?.("a[href]");
+      if (!(anchor instanceof HTMLAnchorElement)) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (
+        url.origin !== window.location.origin ||
+        normalizePath(url.pathname) !== normalizePath(window.location.pathname) ||
+        url.search !== window.location.search ||
+        !url.hash
+      ) {
+        return;
+      }
+
+      const target = document.getElementById(
+        decodeURIComponent(url.hash.slice(1)),
+      );
+      if (!target) return;
+
+      // Capture before Next.js Link / native hash jump.
+      event.preventDefault();
+      event.stopPropagation();
+      if (typeof event.stopImmediatePropagation === "function") {
+        event.stopImmediatePropagation();
+      }
+
+      if (window.location.hash !== url.hash) {
+        window.history.pushState(
+          null,
+          "",
+          `${url.pathname}${url.search}${url.hash}`,
+        );
+      }
+
+      // Let ScrollSmoother settle after any browser hash attempt.
+      requestAnimationFrame(() => {
+        scrollToTarget(target, true);
+      });
+    };
+
+    const frame = requestAnimationFrame(() => scrollToHash(true));
+    const onHashChange = () => scrollToHash(true);
+    const onPopState = () => scrollToHash(true);
+    window.addEventListener("hashchange", onHashChange);
+    window.addEventListener("popstate", onPopState);
+    document.addEventListener("click", onSamePageHashClick, true);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("hashchange", onHashChange);
+      window.removeEventListener("popstate", onPopState);
+      document.removeEventListener("click", onSamePageHashClick, true);
+    };
   }, [pathname]);
 
   return (
