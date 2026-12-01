@@ -4,10 +4,17 @@ import { useEffect, useRef } from "react";
 
 type Props = {
   className?: string;
+  /** `scroll` = scrub with page (home). `enter` = draw once on mount (projects hero). */
+  play?: "scroll" | "enter";
+  src?: string;
 };
 
-/** Northern Venezuela outline; draws with scroll and drifts slower than the page. */
-export function VenezuelaMapOutline({ className = "" }: Props) {
+/** Northern Venezuela outline; draws as a stroke trajectory. */
+export function VenezuelaMapOutline({
+  className = "",
+  play = "scroll",
+  src = "/shared/venezuela_norte.svg",
+}: Props) {
   const parallaxRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
 
@@ -23,7 +30,7 @@ export function VenezuelaMapOutline({ className = "" }: Props) {
     (async () => {
       const [markup, { gsap }, { ScrollTrigger }, { ScrollSmoother }] =
         await Promise.all([
-          fetch("/venezuela_norte.svg").then((response) => response.text()),
+          fetch(src).then((response) => response.text()),
           import("gsap"),
           import("gsap/ScrollTrigger"),
           import("gsap/ScrollSmoother"),
@@ -65,6 +72,20 @@ export function VenezuelaMapOutline({ className = "" }: Props) {
       const section = host.closest("section") ?? host;
 
       ctx = gsap.context(() => {
+        if (play === "enter") {
+          gsap.fromTo(
+            path,
+            { strokeDashoffset: -length },
+            {
+              strokeDashoffset: 0,
+              duration: 2.4,
+              delay: 0.35,
+              ease: "power1.inOut",
+            },
+          );
+          return;
+        }
+
         gsap.fromTo(
           path,
           { strokeDashoffset: -length },
@@ -102,12 +123,12 @@ export function VenezuelaMapOutline({ className = "" }: Props) {
       alive = false;
       ctx?.revert();
     };
-  }, []);
+  }, [play, src]);
 
   return (
     <div
       ref={parallaxRef}
-      data-speed="0.78"
+      data-speed={play === "scroll" ? "0.78" : undefined}
       aria-hidden
       className={`pointer-events-none will-change-transform ${className}`}
     >

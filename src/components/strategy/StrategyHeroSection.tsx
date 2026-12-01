@@ -13,7 +13,7 @@ type Props = {
   locale: Locale;
 };
 
-const WORKER_IMAGE = "/obrero_dorado.webp";
+const WORKER_IMAGE = "/strategy/obrero_dorado.webp";
 
 function TitleWords({ title }: { title: string }) {
   return (

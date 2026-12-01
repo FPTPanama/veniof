@@ -33,17 +33,17 @@ export const page: PageContent = {
       {
         title: "Logística fluvial",
         body: "Transporte fluvial de carga a granel y equipos de izamiento pesado en servicio activo por el **Orinoco**.",
-        image: "/gabarra_02.webp",
+        image: "/shared/gabarra_02.webp",
       },
       {
         title: "Comercialización",
         body: "Comercialización continua de minerales, materias primas y productos terminados hacia mercados regionales e internacionales.",
-        image: "/mineral.webp",
+        image: "/shared/mineral.webp",
       },
       {
         title: "Conocimiento local",
         body: "Conocimiento de primera mano de las industrias que nos interesan, forjado en años de trabajo directo en **Venezuela** y la región.",
-        image: "/aluminio.webp",
+        image: "/home/aluminio.webp",
       },
     ],
     variant: "light" as const,
@@ -115,7 +115,7 @@ export const page: PageContent = {
       "Rehabilitar lo que ya existe — plantas, corredores y terminales — para devolver producción a mercados internacionales.",
     ],
     // Placeholder: swap when a dedicated break image is ready.
-    image: "/mineral.webp",
+    image: "/shared/mineral.webp",
     variant: "navy" as const,
   },
   {

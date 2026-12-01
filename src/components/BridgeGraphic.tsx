@@ -22,21 +22,21 @@ type Props = {
 
 const TRUCKS = [
   {
-    src: "/camion_01.svg",
+    src: "/home/camion_01.svg",
     direction: "ltr" as const,
     duration: "26s",
     delay: "0s",
     widthClass: "w-[8.5%]",
   },
   {
-    src: "/camion_02.svg",
+    src: "/home/camion_02.svg",
     direction: "rtl" as const,
     duration: "32s",
     delay: "7s",
     widthClass: "w-[10%]",
   },
   {
-    src: "/camion_03.svg",
+    src: "/home/camion_03.svg",
     direction: "ltr" as const,
     duration: "22s",
     delay: "14s",
@@ -216,7 +216,7 @@ export function BridgeGraphic({ locale = "en" }: Props) {
         className="bridge-cloud pointer-events-none absolute top-[6%] left-[36%] z-30 w-[62%] max-w-xl will-change-transform sm:left-[40%] sm:w-[54%] md:max-w-2xl"
       >
         <Image
-          src="/nube.webp"
+          src="/home/nube.webp"
           alt=""
           width={900}
           height={420}

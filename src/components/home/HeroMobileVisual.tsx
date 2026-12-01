@@ -6,13 +6,19 @@ import { HeroGear } from "./HeroGear";
 
 type Props = {
   showGear?: boolean;
+  src?: string;
+  alt?: string;
 };
 
 /**
  * Mobile-only: gear + portrait in document flow, before the CTAs.
  * Parallax uses native ScrollTrigger scrub (ScrollSmoother is desktop-only).
  */
-export function HeroMobileVisual({ showGear = true }: Props) {
+export function HeroMobileVisual({
+  showGear = true,
+  src = "/home/hero_girl_2.webp",
+  alt = "chica con casco de seguridad",
+}: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const imageLayerRef = useRef<HTMLDivElement>(null);
 
@@ -72,8 +78,8 @@ export function HeroMobileVisual({ showGear = true }: Props) {
         className="absolute inset-0 z-[1] will-change-transform"
       >
         <Image
-          src="/hero_girl_2.webp"
-          alt="chica con casco de seguridad"
+          src={src}
+          alt={alt}
           fill
           priority
           sizes="100vw"

@@ -19,7 +19,7 @@ function withEmphasis(text: string) {
   });
 }
 
-const DEFAULT_BACKGROUND = "/mineral.webp";
+const DEFAULT_BACKGROUND = "/shared/mineral.webp";
 
 /**
  * Pinned capability slides: scrub through cards with snap (rubber-band settle).
@@ -207,7 +207,7 @@ export function WhoWeAreSlides({
             })
           : null}
 
-        <div className="relative z-10 min-h-0 w-full flex-1 sm:absolute sm:inset-0 sm:flex-none">
+        <div className="relative z-[25] min-h-0 w-full flex-1 sm:absolute sm:inset-0 sm:flex-none">
           {cards.map((card, index) => (
             <div
               key={`copy-${card.title}`}
@@ -245,14 +245,14 @@ export function WhoWeAreSlides({
           ))}
         </div>
 
-        <div className="pointer-events-none relative z-[5] h-[min(48vw,260px)] w-full shrink-0 overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-1/3">
+        <div className="pointer-events-none relative z-20 h-[min(48vw,260px)] w-full shrink-0 overflow-hidden sm:absolute sm:inset-y-0 sm:right-0 sm:h-auto sm:w-1/3">
           <div
             ref={linesRef}
             aria-hidden
             className="absolute top-1/2 left-1/2 h-[220%] w-[220%] -translate-x-1/2 -translate-y-1/2 will-change-transform"
           >
             <Image
-              src="/lineas_surface.svg"
+              src="/shared/lineas_surface.svg"
               alt=""
               fill
               sizes="(max-width: 639px) 100vw, 40vw"

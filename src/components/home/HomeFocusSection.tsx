@@ -118,7 +118,7 @@ export function HomeFocusSection({ section, locale }: Props) {
             className="absolute top-1/2 left-1/2 h-[120%] w-[120%] -translate-x-1/2 -translate-y-1/2 will-change-transform"
           >
             <Image
-              src="/lineas_04.svg"
+              src="/home/lineas_04.svg"
               alt=""
               fill
               sizes="1200px"

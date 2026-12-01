@@ -19,7 +19,7 @@ function withEmphasis(text: string) {
 export function HomeImageBreak({ section }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
-  const image = section.image ?? "/mineral.webp";
+  const image = section.image ?? "/shared/mineral.webp";
   const body = section.paragraphs?.[0];
 
   useEffect(() => {

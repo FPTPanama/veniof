@@ -16,7 +16,7 @@ export const page: PageContent = {
     ctas: [
       { label: "Trabaje con nosotros", href: "partner" as const },
     ],
-    image: "/industria.webp",
+    image: "/strategy/industria.webp",
     variant: "navy" as const,
   },
   {
@@ -83,19 +83,19 @@ export const page: PageContent = {
           "Que sus ingresos se coticen y liquiden en dólares por diseño, de modo que los retornos no dependan de las condiciones monetarias locales.",
           "Que su capital se libere por etapas, contra hitos verificados de forma independiente, nunca en un solo desembolso.",
         ],
-        image: "/mineral.webp",
+        image: "/shared/mineral.webp",
       },
       {
         eyebrow: "Cómo estructuramos las alianzas",
         title: "Estructuras diseñadas para funcionar para el Estado, el operador y el inversionista.",
         body: "Para los activos existentes del Estado, nuestro modelo preferido combina un operador internacional con un contrato de producción compartida, que aporta capital y conocimiento sin transferir la propiedad. En plantas e infraestructura nuevas, la empresa del proyecto puede ser propietaria del activo. Elegimos la estructura que mejor se ajusta a cada proyecto.",
-        image: "/industria.webp",
+        image: "/strategy/industria.webp",
       },
       {
         eyebrow: "Riesgo y cumplimiento",
         title: "La protección es estructural, no un añadido.",
         body: "Ingresos en dólares por diseño, con cuentas independientes y vehículos de proyecto separados. Ningún proyecto avanza sin asesores de sanciones ni autorizaciones estadounidenses, y aplicamos FCPA, anticorrupción y KYC/AML. El capital se libera solo contra hitos verificados de forma independiente.",
-        image: "/gabarra_02.webp",
+        image: "/shared/gabarra_02.webp",
       },
     ],
     variant: "muted" as const,
