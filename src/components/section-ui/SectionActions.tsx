@@ -35,7 +35,7 @@ export function SectionActions({
       {ctas?.map((cta) => (
         <ButtonLink
           key={cta.label}
-          href={pagePath(locale, cta.href)}
+          href={`${pagePath(locale, cta.href)}${cta.hash ? `#${cta.hash}` : ""}`}
           className={ctaClassName}
         >
           {ctaStartIcon || ctaEndIcon ? (
@@ -54,7 +54,7 @@ export function SectionActions({
       {links?.map((link) => (
         <ButtonLink
           key={link.label}
-          href={pagePath(locale, link.href)}
+          href={`${pagePath(locale, link.href)}${link.hash ? `#${link.hash}` : ""}`}
           variant={linkVariant}
           className={linkClassName}
         >

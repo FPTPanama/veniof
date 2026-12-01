@@ -1,6 +1,7 @@
 import {
   getPage,
   getTeam,
+  pagePath,
   type Locale,
   type PageKey,
 } from "@/content";
@@ -14,6 +15,7 @@ import { ProjectsOriginationSection } from "./projects/ProjectsOriginationSectio
 import { StrategyHeroSection } from "./strategy/StrategyHeroSection";
 import { StrategyMethodSection } from "./strategy/StrategyMethodSection";
 import { StrategySectorsSection } from "./strategy/StrategySectorsSection";
+import { TeamGridSection } from "./team/TeamGridSection";
 
 type Props = {
   locale: Locale;
@@ -33,6 +35,7 @@ export function PageSections({ locale, pageKey }: Props) {
   const team = pageKey === "team" ? getTeam(locale) : [];
   const isStrategy = pageKey === "strategy";
   const isProjects = pageKey === "projects";
+  const isTeam = pageKey === "team";
 
   return (
     <>
@@ -92,12 +95,64 @@ export function PageSections({ locale, pageKey }: Props) {
           );
         }
 
-        if (isStrategy && index === 0) {
+        if ((isStrategy || isTeam) && index === 0) {
+          const teamHeroImages = isTeam
+            ? team
+                .filter((member) => Boolean(member.imageHeroSrc))
+                .map((member) => ({
+                  src: member.imageHeroSrc!,
+                  frontSrc: member.imageFrontSrc,
+                  alt: member.name,
+                  role: member.role,
+                  href: `${pagePath(locale, "team")}#${member.slug}`,
+                }))
+            : undefined;
+
           return (
-            <StrategyHeroSection
-              key={`${section.title}-${index}`}
+            <div key={`${section.title}-${index}`}>
+              <StrategyHeroSection
+                section={section}
+                locale={locale}
+                backdropImages={teamHeroImages}
+              />
+              {isTeam && team.length > 0 ? (
+                <section className="bg-surface px-5 md:px-0">
+                  <div className="mx-auto max-w-[1200px]">
+                    {team.map((member, memberIndex) => (
+                      <TeamMemberCard
+                        key={member.slug}
+                        member={member}
+                        index={memberIndex}
+                        total={team.length}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ) : null}
+            </div>
+          );
+        }
+
+        if (
+          isTeam &&
+          section.eyebrow &&
+          section.title &&
+          !(section.paragraphs?.length) &&
+          !(section.cards?.length)
+        ) {
+          return (
+            <ProjectsOriginationSection
+              key={`team-break-${index}`}
               section={section}
-              locale={locale}
+            />
+          );
+        }
+
+        if (isTeam && index >= 1) {
+          return (
+            <TeamGridSection
+              key={`${section.title ?? "team-copy"}-${index}`}
+              section={section}
             />
           );
         }
@@ -123,15 +178,6 @@ export function PageSections({ locale, pageKey }: Props) {
         return (
           <div key={`${section.title}-${index}`}>
             <Section section={section} locale={locale} />
-            {pageKey === "team" && index === 0 && team.length > 0 ? (
-              <section className="bg-surface px-6 md:px-14">
-                <div className="mx-auto max-w-[1200px]">
-                  {team.map((member) => (
-                    <TeamMemberCard key={member.slug} member={member} />
-                  ))}
-                </div>
-              </section>
-            ) : null}
           </div>
         );
       })}

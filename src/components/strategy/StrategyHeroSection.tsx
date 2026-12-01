@@ -2,18 +2,29 @@
 
 import { ArrowRight, CirclePlus } from "lucide-react";
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useRef } from "react";
 import type { Section as SectionData } from "@/content/types";
 import type { Locale } from "@/content";
 import { HeroGear } from "../home/HeroGear";
 import { SectionActions } from "../section-ui";
 
+type BackdropImage = {
+  src: string;
+  frontSrc?: string;
+  alt?: string;
+  role?: string;
+  href?: string;
+};
+
 type Props = {
   section: SectionData;
   locale: Locale;
+  /** When set (e.g. team), replaces the single worker image with a full-bleed column grid. */
+  backdropImages?: BackdropImage[];
 };
 
-const WORKER_IMAGE = "/strategy/obrero_dorado.webp";
+const DEFAULT_HERO_IMAGE = "/strategy/obrero_dorado.webp";
 
 function TitleWords({ title }: { title: string }) {
   return (
@@ -42,7 +53,11 @@ function TitleWords({ title }: { title: string }) {
  * Strategy page hero — fills the first screen; HeroGear is clipped
  * inside this viewport so it never bleeds into the next section.
  */
-export function StrategyHeroSection({ section, locale }: Props) {
+export function StrategyHeroSection({
+  section,
+  locale,
+  backdropImages,
+}: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
@@ -50,6 +65,8 @@ export function StrategyHeroSection({ section, locale }: Props) {
   const body = section.paragraphs?.[0];
   const quote = section.paragraphs?.[1];
   const quoteBy = section.callout;
+  const heroImage = section.image ?? DEFAULT_HERO_IMAGE;
+  const useImageGrid = (backdropImages?.length ?? 0) > 0;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -191,97 +208,186 @@ export function StrategyHeroSection({ section, locale }: Props) {
       ref={rootRef}
       className="relative h-[calc(100dvh-var(--site-header-height,6.5rem))] min-h-105 w-full overflow-hidden px-5 md:px-0"
     >
-      <div className="relative mx-auto h-full w-full max-w-300 overflow-hidden ">
-        <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
-          <div className="relative h-[80%] w-[min(88%,640px)] sm:w-[min(72%,700px)] md:w-[min(62%,760px)]">
-            <div
-              ref={parallaxRef}
-              data-speed="0.7"
-              className="absolute inset-0 will-change-transform border-b-2 border-gold"
-            >
-              <Image
-                src={WORKER_IMAGE}
-                alt=""
-                fill
-                priority
-                sizes="(max-width: 640px) 88vw, 760px"
-                className="object-contain object-center"
-              />
+      <div
+        className={`relative mx-auto h-full w-full overflow-hidden ${
+          useImageGrid ? "max-w-[1200px]" : "max-w-300"
+        }`}
+      >
+        {useImageGrid ? (
+          <div
+            ref={parallaxRef}
+            data-speed="0.7"
+            className="pointer-events-none absolute inset-0 z-0 will-change-transform"
+          >
+            <div className="absolute inset-0 flex gap-1.5 sm:gap-2 has-[:hover]:[&>*:not(:hover)]:opacity-40">
+              {backdropImages!.map((image, index) => {
+                const canHoverSwap = Boolean(
+                  image.frontSrc && image.frontSrc !== image.src,
+                );
+                const className =
+                  "group relative h-full min-w-0 min-h-0 flex-1 basis-0 overflow-hidden pointer-events-auto opacity-100 transition-[flex-grow,opacity] duration-300 ease-out hover:flex-[1.2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+
+                const photos = (
+                  <>
+                    <Image
+                      src={image.src}
+                      alt=""
+                      fill
+                      priority={index < 2}
+                      sizes="(max-width: 1200px) 25vw, 300px"
+                      className={`object-cover object-center ${
+                        canHoverSwap ? "group-hover:opacity-0" : ""
+                      }`}
+                    />
+                    {canHoverSwap && image.frontSrc ? (
+                      <Image
+                        src={image.frontSrc}
+                        alt=""
+                        fill
+                        sizes="(max-width: 1200px) 25vw, 300px"
+                        className="object-cover object-center scale-[1.35] opacity-0 transition-transform duration-500 ease-in-out group-hover:scale-100 group-hover:opacity-100"
+                      />
+                    ) : null}
+                    <div
+                      aria-hidden
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[42%] bg-gradient-to-t from-surface from-[15%] via-surface/75 via-[50%] to-transparent"
+                    />
+                    {image.alt || image.role ? (
+                      <div className="absolute bottom-[10%] left-2 z-10 max-w-[calc(100%-1rem)] sm:left-3">
+                        {image.alt ? (
+                          <span className="block font-serif text-[14px] leading-snug font-black text-navy sm:text-[16px] md:text-[18px]">
+                            {image.alt}
+                          </span>
+                        ) : null}
+                        {image.role ? (
+                          <span className="mt-1 block text-[11px] font-semibold tracking-wide text-navy/80 sm:text-[12px]">
+                            {image.role}
+                          </span>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </>
+                );
+
+                if (image.href) {
+                  return (
+                    <Link
+                      key={image.src}
+                      href={image.href}
+                      data-team-hero-block={index}
+                      className={className}
+                    >
+                      {photos}
+                    </Link>
+                  );
+                }
+
+                return (
+                  <div
+                    key={image.src}
+                    data-team-hero-block={index}
+                    className={className}
+                  >
+                    {photos}
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </div>
+        ) : (
+          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
+            <div className="relative h-[80%] w-[min(88%,640px)] sm:w-[min(72%,700px)] md:w-[min(62%,760px)]">
+              <div
+                ref={parallaxRef}
+                data-speed="0.7"
+                className="absolute inset-0 will-change-transform border-b-2 border-gold"
+              >
+                <Image
+                  src={heroImage}
+                  alt=""
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 88vw, 760px"
+                  className="object-contain object-center"
+                />
+              </div>
+            </div>
+          </div>
+        )}
 
-        <div className="pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch justify-center overflow-hidden">
-          {section.title ? (
-            <h1
-              ref={titleRef}
-              className="relative z-1 self-center text-center text-[40px] leading-[0.98] tracking-[-0.015em] font-serif font-light text-navy sm:text-[80px] md:text-[140px]"
-            >
-              <TitleWords title={section.title} />
-            </h1>
-          ) : null}
+        {!useImageGrid ? (
+          <div className="pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch justify-center overflow-hidden">
+            {section.title ? (
+              <h1
+                ref={titleRef}
+                className="relative z-1 self-center text-center text-[40px] leading-[0.98] tracking-[-0.015em] font-serif font-light text-navy sm:text-[80px] md:text-[140px]"
+              >
+                <TitleWords title={section.title} />
+              </h1>
+            ) : null}
 
-          {body || quote ? (
-            <div
-              ref={copyRef}
-              className="relative z-1 mt-5 w-full max-w-136 self-start bg-surface p-4 opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] sm:mt-6"
-            >
-              {body ? (
-                <p
-                  data-hero-copy-text
-                  className="text-left font-serif text-[19px] leading-[1.5] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] md:text-[23px]"
-                >
-                  {body}
-                </p>
-              ) : null}
-              {quote ? (
-                <blockquote className={body ? "mt-4" : undefined}>
+            {body || quote ? (
+              <div
+                ref={copyRef}
+                className="relative z-1 mt-5 w-full max-w-136 self-start bg-surface p-4 opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] sm:mt-6"
+              >
+                {body ? (
                   <p
                     data-hero-copy-text
-                    className="font-serif text-[15px] leading-[1.5] text-navy/85 italic opacity-0 will-change-[transform,opacity] sm:text-[16px] md:text-[17px]"
+                    className="text-left font-serif text-[19px] leading-[1.5] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] md:text-[23px]"
                   >
-                    “{quote}”
+                    {body}
                   </p>
-                  {quoteBy ? (
-                    <footer
+                ) : null}
+                {quote ? (
+                  <blockquote className={body ? "mt-4" : undefined}>
+                    <p
                       data-hero-copy-text
-                      className="mt-2.5 text-[12px] font-semibold tracking-[0.04em] text-navy uppercase opacity-0 will-change-[transform,opacity] sm:text-[13px]"
+                      className="font-serif text-[15px] leading-[1.5] text-navy/85 italic opacity-0 will-change-[transform,opacity] sm:text-[16px] md:text-[17px]"
                     >
-                      — {quoteBy}
-                    </footer>
-                  ) : null}
-                </blockquote>
-              ) : null}
-            </div>
-          ) : null}
+                      “{quote}”
+                    </p>
+                    {quoteBy ? (
+                      <footer
+                        data-hero-copy-text
+                        className="mt-2.5 text-[12px] font-semibold tracking-[0.04em] text-navy uppercase opacity-0 will-change-[transform,opacity] sm:text-[13px]"
+                      >
+                        — {quoteBy}
+                      </footer>
+                    ) : null}
+                  </blockquote>
+                ) : null}
+              </div>
+            ) : null}
 
-          <div className="pointer-events-auto relative z-1 mt-8 w-full max-w-136 self-start sm:mt-10">
-            <SectionActions
-              locale={locale}
-              isDark={false}
-              ctas={section.ctas}
-              links={section.links}
-              className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
-              ctaClassName="w-full sm:w-auto"
-              linkClassName="w-full sm:w-auto"
-              ctaStartIcon={
-                <CirclePlus aria-hidden className="h-4 w-4 shrink-0" />
-              }
-              ctaEndIcon={
-                <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-              }
-              linkVariant="navy"
-              linkEndIcon={
-                <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-              }
+            <div className="pointer-events-auto relative z-1 mt-8 w-full max-w-136 self-start sm:mt-10">
+              <SectionActions
+                locale={locale}
+                isDark={false}
+                ctas={section.ctas}
+                links={section.links}
+                className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
+                ctaClassName="w-full sm:w-auto"
+                linkClassName="w-full sm:w-auto"
+                ctaStartIcon={
+                  <CirclePlus aria-hidden className="h-4 w-4 shrink-0" />
+                }
+                ctaEndIcon={
+                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                }
+                linkVariant="navy"
+                linkEndIcon={
+                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                }
+              />
+            </div>
+
+            <HeroGear
+              tone="surface"
+              className="absolute top-1/2 left-1/2 z-0 aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%]"
             />
           </div>
-
-          <HeroGear
-            tone="surface"
-            className="absolute top-1/2 left-1/2 z-0 aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%]"
-          />
-        </div>
+        ) : null}
       </div>
     </section>
   );
