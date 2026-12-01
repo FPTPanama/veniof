@@ -3,7 +3,10 @@
   <defs>
     <style>
       .cls-1 {
-        fill: #0a1a2f;
+        fill: none;
+        stroke: #0a1a2f;
+        stroke-width: 0.2;
+        stroke-miterlimit: 10;
       }
     </style>
   </defs>

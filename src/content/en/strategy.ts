@@ -16,7 +16,7 @@ export const page: PageContent = {
     ctas: [
       { label: "Partner with us", href: "partner" as const },
     ],
-    image: "/industria.webp",
+    image: "/strategy/industria.webp",
     variant: "navy" as const,
   },
   {
@@ -83,19 +83,19 @@ export const page: PageContent = {
           "Its revenue is priced and settled in US dollars by design, so returns don't depend on local monetary conditions.",
           "Its capital is released in stages, against independently verified milestones, never in one commitment.",
         ],
-        image: "/mineral.webp",
+        image: "/shared/mineral.webp",
       },
       {
         eyebrow: "How we structure partnerships",
         title: "Structures designed to work for the State, the operator and the investor.",
         body: "For existing state assets, our preferred model pairs an international operator with a production-sharing agreement, which brings capital and know-how without transferring ownership. For new plants and infrastructure, the project company may own the asset outright. We choose the structure that fits each project.",
-        image: "/industria.webp",
+        image: "/strategy/industria.webp",
       },
       {
         eyebrow: "Risk and compliance",
         title: "Protection is structural, not an afterthought.",
         body: "US dollar revenue by design, through independent accounts and ring-fenced project vehicles. No project advances without sanctions counsel or the US authorizations it requires, and FCPA, anti-corruption and KYC/AML standards apply. Capital is released only against independently verified milestones.",
-        image: "/gabarra_02.webp",
+        image: "/shared/gabarra_02.webp",
       },
     ],
     variant: "muted" as const,

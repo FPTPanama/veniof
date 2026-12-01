@@ -49,7 +49,7 @@ export function RecycleScrollSpin() {
         className="w-[min(22rem,58vw)] opacity-85 will-change-transform sm:w-[min(26rem,42vw)] md:w-[30rem]"
       >
         <Image
-          src="/sinergia_01.svg"
+          src="/home/sinergia_01.svg"
           alt=""
           width={1897}
           height={1897}

@@ -255,18 +255,25 @@ export function StrategyMethodSection({ section }: Props) {
           };
         }
 
-        // Background plane: slower parallax + zoom scrubbed to each panel.
+        // Background plane: grow width/height from center (not scale) scrubbed to each panel.
         panels.forEach((panel) => {
           const bg = panel.querySelector<HTMLElement>("[data-method-bg]");
           if (!bg) return;
 
+          gsap.set(bg, {
+            left: "50%",
+            top: "50%",
+            xPercent: -50,
+            yPercent: -50,
+          });
+
           gsap.fromTo(
             bg,
-            { yPercent: -14, scale: 1.1 },
+            { width: "110%", height: "110%" },
             {
-              yPercent: 14,
-              scale: 3,
-              ease: "easeInOut",
+              width: "168%",
+              height: "168%",
+              ease: "none",
               scrollTrigger: {
                 trigger: panel,
                 start: "top bottom",
@@ -417,9 +424,9 @@ export function StrategyMethodSection({ section }: Props) {
               <div
                 aria-hidden
                 data-method-bg
-                className="pointer-events-none absolute inset-[-18%] bg-cover bg-center bg-no-repeat will-change-transform"
+                className="pointer-events-none absolute h-[110%] w-[110%] bg-cover bg-center bg-no-repeat will-change-[width,height,transform]"
                 style={{
-                  backgroundImage: `url(/vector_${(index % 4) + 1}.svg)`,
+                  backgroundImage: `url(/strategy/vector_${(index % 4) + 1}.svg)`,
                 }}
               />
               <div

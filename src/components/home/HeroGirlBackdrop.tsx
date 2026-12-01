@@ -5,9 +5,18 @@ import { useEffect, useRef } from "react";
 
 type Props = {
   callout?: string;
+  src?: string;
+  alt?: string;
+  /** Extra classes for the Image (e.g. scale). */
+  imageClassName?: string;
 };
 
-export function HeroGirlBackdrop({ callout }: Props) {
+export function HeroGirlBackdrop({
+  callout,
+  src = "/home/hero_girl_2.webp",
+  alt = "chica con casco de seguridad",
+  imageClassName = "origin-bottom-right object-contain object-bottom-right scale-[1.12]",
+}: Props) {
   const rootRef = useRef<HTMLDivElement>(null);
   const imageParallaxRef = useRef<HTMLDivElement>(null);
   const imageRef = useRef<HTMLDivElement>(null);
@@ -133,12 +142,12 @@ export function HeroGirlBackdrop({ callout }: Props) {
           className="absolute inset-0 opacity-0 will-change-transform"
         >
           <Image
-            src="/hero_girl_2.webp"
-            alt="chica con casco de seguridad"
+            src={src}
+            alt={alt}
             fill
             priority
             sizes="(max-width: 768px) 68vw, 62vw"
-            className="origin-bottom-right object-contain object-bottom-right scale-[1.12]"
+            className={imageClassName}
             aria-hidden
           />
         </div>

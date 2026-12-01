@@ -9,6 +9,8 @@ import { CtaBanner } from "./CtaBanner";
 import { TeamMemberCard } from "./TeamMemberCard";
 import { HomePage } from "./home";
 import { PartnerPage } from "./partner";
+import { WhoWeAreSlides } from "./home/WhoWeAreSlides";
+import { ProjectsOriginationSection } from "./projects/ProjectsOriginationSection";
 import { StrategyHeroSection } from "./strategy/StrategyHeroSection";
 import { StrategyMethodSection } from "./strategy/StrategyMethodSection";
 import { StrategySectorsSection } from "./strategy/StrategySectorsSection";
@@ -30,10 +32,66 @@ export function PageSections({ locale, pageKey }: Props) {
   const page = getPage(locale, pageKey);
   const team = pageKey === "team" ? getTeam(locale) : [];
   const isStrategy = pageKey === "strategy";
+  const isProjects = pageKey === "projects";
 
   return (
     <>
       {page.sections.map((section, index) => {
+        if (isProjects && index === 0) {
+          return (
+            <Section
+              key={`${section.title}-${index}`}
+              section={section}
+              locale={locale}
+              animateIntro
+              heroBottomSrc="/shared/venezuela_norte.svg"
+              shellClassName="box-border flex h-[calc(100dvh-var(--site-header-height,6.5rem))] flex-col justify-center !px-5 !py-0 sm:!px-5 md:!px-0"
+              contentClassName="flex w-full flex-col justify-center"
+            />
+          );
+        }
+
+        if (isProjects && index === 1) {
+          return (
+            <Section
+              key={`${section.title}-${index}`}
+              section={section}
+              locale={locale}
+            />
+          );
+        }
+
+        if (
+          isProjects &&
+          section.eyebrow &&
+          section.title &&
+          !(section.paragraphs?.length) &&
+          !(section.cards?.length)
+        ) {
+          return (
+            <ProjectsOriginationSection
+              key={`projects-origin-${index}`}
+              section={section}
+            />
+          );
+        }
+
+        if (
+          isProjects &&
+          !section.title &&
+          !section.eyebrow &&
+          (section.cards?.length ?? 0) >= 2
+        ) {
+          return (
+            <section
+              key={`projects-slides-${index}`}
+              className="overflow-x-clip bg-surface px-5 py-14 sm:px-6 sm:py-20 md:px-14 md:py-24"
+            >
+              <WhoWeAreSlides cards={section.cards!} />
+            </section>
+          );
+        }
+
         if (isStrategy && index === 0) {
           return (
             <StrategyHeroSection
