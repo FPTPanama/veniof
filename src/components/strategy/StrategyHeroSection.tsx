@@ -225,7 +225,7 @@ export function StrategyHeroSection({
   return (
     <section
       ref={rootRef}
-      className="relative h-[calc(100dvh-var(--site-header-height,6.5rem))] min-h-105 w-full overflow-hidden px-5 md:px-0"
+      className="relative h-[calc(100dvh-var(--site-header-height,6.5rem))] min-h-105 w-full max-w-[100vw] overflow-hidden px-5 max-md:min-h-0 md:px-0"
     >
       <div
         className={`relative mx-auto h-full w-full overflow-hidden ${
@@ -320,20 +320,23 @@ export function StrategyHeroSection({
             </div>
           </div>
         ) : showWorkerImage ? (
-          <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
-            <div className="relative h-[80%] w-[min(88%,640px)] sm:w-[min(72%,700px)] md:w-[min(62%,760px)]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden"
+          >
+            <div className="relative h-[96%] w-full max-md:w-[155%] sm:h-[80%] sm:w-[min(72%,700px)] md:w-[min(62%,760px)]">
               <div
                 ref={parallaxRef}
                 data-speed="0.7"
-                className="absolute inset-0 will-change-transform border-b-2 border-gold"
+                className="absolute inset-0 will-change-transform max-md:border-0 sm:border-b-2 sm:border-gold"
               >
                 <Image
                   src={heroImage}
                   alt=""
                   fill
                   priority
-                  sizes="(max-width: 640px) 88vw, 760px"
-                  className="object-contain object-center"
+                  sizes="(max-width: 768px) 155vw, 760px"
+                  className="object-contain object-center max-md:scale-[1.28]"
                 />
               </div>
             </div>
@@ -342,87 +345,109 @@ export function StrategyHeroSection({
 
         {showOverlay ? (
           <div
-            className={`pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch justify-center overflow-hidden ${
+            className={`pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch overflow-hidden max-md:pt-4 max-md:pb-5 sm:justify-center ${
               showTitleOverlay ? "px-5 sm:px-8 md:px-12" : ""
             }`}
           >
             {section.title ? (
-              <h1
-                ref={titleRef}
-                className={`relative z-1 self-center text-center leading-[0.98] tracking-[-0.015em] font-serif font-light text-navy ${
-                  showTitleOverlay
-                    ? "text-[34px] sm:text-[64px] md:text-[110px]"
-                    : "text-[40px] sm:text-[80px] md:text-[140px]"
-                }`}
-              >
-                <TitleWords title={section.title} />
-              </h1>
-            ) : null}
-
-            {body || quote ? (
               <div
-                ref={copyRef}
-                className={`relative z-1 mt-5 w-full max-w-136 opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] sm:mt-6 ${
-                  showTitleOverlay ? "p-0" : "bg-surface p-4"
-                } ${centerCopy ? "self-center" : "self-start"}`}
+                className={
+                  showTitleOverlay
+                    ? undefined
+                    : "relative z-1 flex min-h-0 w-full flex-1 items-center justify-center max-md:px-0 sm:flex-none sm:items-stretch sm:justify-start"
+                }
               >
-                {body ? (
-                  <p
-                    data-hero-copy-text
-                    className={`font-serif text-[19px] leading-[1.5] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] md:text-[23px] ${
-                      centerCopy ? "text-center" : "text-left"
-                    }`}
-                  >
-                    {body}
-                  </p>
-                ) : null}
-                {quote ? (
-                  <blockquote className={body ? "mt-4" : undefined}>
-                    <p
-                      data-hero-copy-text
-                      className="font-serif text-[15px] leading-[1.5] text-navy/85 italic opacity-0 will-change-[transform,opacity] sm:text-[16px] md:text-[17px]"
-                    >
-                      “{quote}”
-                    </p>
-                    {quoteBy ? (
-                      <footer
-                        data-hero-copy-text
-                        className="mt-2.5 text-[12px] font-semibold tracking-[0.04em] text-navy uppercase opacity-0 will-change-[transform,opacity] sm:text-[13px]"
-                      >
-                        — {quoteBy}
-                      </footer>
-                    ) : null}
-                  </blockquote>
-                ) : null}
+                <h1
+                  ref={titleRef}
+                  className={`relative z-1 w-full text-center tracking-[-0.015em] font-serif font-light text-navy ${
+                    showTitleOverlay
+                      ? "self-center text-[34px] leading-[0.98] sm:text-[64px] md:text-[110px]"
+                      : "text-[clamp(3.25rem,14vw,5.25rem)] leading-[0.92] sm:self-center sm:text-[80px] sm:leading-[0.98] md:text-[140px]"
+                  }`}
+                >
+                  <TitleWords title={section.title} />
+                </h1>
               </div>
             ) : null}
 
-            <div className="pointer-events-auto relative z-1 mt-8 w-full max-w-136 self-start sm:mt-10">
-              <SectionActions
-                locale={locale}
-                isDark={false}
-                ctas={section.ctas}
-                links={section.links}
-                className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
-                ctaClassName="w-full sm:w-auto"
-                linkClassName="w-full sm:w-auto"
-                ctaStartIcon={
-                  <CirclePlus aria-hidden className="h-4 w-4 shrink-0" />
-                }
-                ctaEndIcon={
-                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-                }
-                linkVariant="navy"
-                linkEndIcon={
-                  <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
-                }
-              />
+            <div
+              className={`relative z-1 flex w-full max-w-136 flex-col self-start ${
+                showTitleOverlay
+                  ? "mt-5 sm:mt-6"
+                  : "max-md:mt-0 sm:mt-6"
+              }`}
+            >
+              {body || quote ? (
+                <div
+                  ref={copyRef}
+                  className={`w-full opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] ${
+                    showTitleOverlay
+                      ? "p-0"
+                      : "bg-surface p-3 sm:p-4"
+                  }`}
+                >
+                  {body ? (
+                    <p
+                      data-hero-copy-text
+                      className={`font-serif text-[16px] leading-[1.45] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] sm:leading-[1.5] md:text-[23px] ${
+                        centerCopy ? "text-center" : "text-left"
+                      }`}
+                    >
+                      {body}
+                    </p>
+                  ) : null}
+                  {quote ? (
+                    <blockquote className={body ? "mt-3 sm:mt-4" : undefined}>
+                      <p
+                        data-hero-copy-text
+                        className="font-serif text-[14px] leading-[1.45] text-navy/85 italic opacity-0 will-change-[transform,opacity] sm:text-[16px] sm:leading-[1.5] md:text-[17px]"
+                      >
+                        “{quote}”
+                      </p>
+                      {quoteBy ? (
+                        <footer
+                          data-hero-copy-text
+                          className="mt-2 text-[11px] font-semibold tracking-[0.04em] text-navy uppercase opacity-0 will-change-[transform,opacity] sm:mt-2.5 sm:text-[13px]"
+                        >
+                          — {quoteBy}
+                        </footer>
+                      ) : null}
+                    </blockquote>
+                  ) : null}
+                </div>
+              ) : null}
+
+              <div
+                className={`pointer-events-auto w-full ${
+                  showTitleOverlay ? "mt-8 sm:mt-10" : "mt-5 sm:mt-10"
+                }`}
+              >
+                <SectionActions
+                  locale={locale}
+                  isDark={false}
+                  ctas={section.ctas}
+                  links={section.links}
+                  className="flex-col items-stretch gap-3 sm:flex-row sm:items-center sm:gap-7"
+                  ctaClassName="w-full sm:w-auto"
+                  linkClassName="w-full sm:w-auto"
+                  ctaStartIcon={
+                    <CirclePlus aria-hidden className="h-4 w-4 shrink-0" />
+                  }
+                  ctaEndIcon={
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                  }
+                  linkVariant="navy"
+                  linkEndIcon={
+                    <ArrowRight aria-hidden className="h-4 w-4 shrink-0" />
+                  }
+                />
+              </div>
             </div>
 
             {!hideGear ? (
               <HeroGear
                 tone="surface"
-                className="absolute top-1/2 left-1/2 z-0 aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%]"
+                className="absolute top-1/2 left-1/2 z-0 hidden aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%] sm:block"
               />
             ) : null}
           </div>
