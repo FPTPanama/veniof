@@ -161,7 +161,7 @@ export function SiteHeader({ locale, active }: Props) {
                 tabIndex={open ? 0 : -1}
                 className={`inline-flex min-h-14 items-center text-right text-[18px] uppercase tracking-[0.08em] ${
                   isActive
-                    ? "font-semibold text-ink shadow-[inset_-3px_0_0_#C19B61]"
+                    ? "pr-4 font-semibold text-ink shadow-[inset_-3px_0_0_#C19B61]"
                     : "font-medium text-ink/80"
                 }`}
                 onClick={() => setOpen(false)}

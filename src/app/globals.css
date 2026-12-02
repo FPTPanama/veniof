@@ -100,14 +100,6 @@ body::-webkit-scrollbar {
   font-weight: 900;
 }
 
-.nav-primary {
-  transition: gap 150ms ease-out;
-}
-
-.nav-primary:has(.nav-link:hover) {
-  gap: 1.25rem;
-}
-
 .nav-link::after {
   content: "";
   pointer-events: none;
