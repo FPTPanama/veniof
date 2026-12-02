@@ -37,23 +37,39 @@ export function FormSelect({
 }: Props) {
   const listId = useId();
   const rootRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const [open, setOpen] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
 
   const selected = options.find((option) => option.value === value);
   const display = selected?.label ?? placeholder;
 
+  function openMenu() {
+    const index = options.findIndex((option) => option.value === value);
+    setActiveIndex(index >= 0 ? index : 0);
+    setOpen(true);
+  }
+
+  function closeMenu() {
+    setOpen(false);
+  }
+
+  function toggleMenu() {
+    if (open) closeMenu();
+    else openMenu();
+  }
+
   useEffect(() => {
     if (!open) return;
 
     function onPointerDown(event: MouseEvent) {
       if (!rootRef.current?.contains(event.target as Node)) {
-        setOpen(false);
+        closeMenu();
       }
     }
 
     function onKeyDown(event: globalThis.KeyboardEvent) {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key === "Escape") closeMenu();
     }
 
     document.addEventListener("mousedown", onPointerDown);
@@ -66,33 +82,30 @@ export function FormSelect({
 
   useEffect(() => {
     if (!open) return;
-    const index = options.findIndex((option) => option.value === value);
-    setActiveIndex(index >= 0 ? index : 0);
-    const list = document.getElementById(listId);
-    list?.focus();
-  }, [open, options, value, listId]);
+    listRef.current?.focus();
+  }, [open]);
 
   function selectOption(next: string) {
     onChange(next);
-    setOpen(false);
+    closeMenu();
   }
 
   function onTriggerKeyDown(event: KeyboardEvent<HTMLButtonElement>) {
     if (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ") {
       event.preventDefault();
-      setOpen(true);
+      openMenu();
       return;
     }
     if (event.key === "ArrowUp") {
       event.preventDefault();
-      setOpen(true);
+      openMenu();
     }
   }
 
   function onListKeyDown(event: KeyboardEvent<HTMLUListElement>) {
     if (event.key === "Escape") {
       event.preventDefault();
-      setOpen(false);
+      closeMenu();
       return;
     }
 
@@ -133,19 +146,14 @@ export function FormSelect({
 
   return (
     <div ref={rootRef} className={`relative ${className}`}>
-      <input
-        type="hidden"
-        name={name}
-        value={value}
-        required={required}
-      />
+      <input type="hidden" name={name} value={value} required={required} />
       <button
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-controls={listId}
         aria-label={ariaLabel}
-        onClick={() => setOpen((current) => !current)}
+        onClick={toggleMenu}
         onKeyDown={onTriggerKeyDown}
         className={`flex w-full items-center justify-between gap-3 border border-line bg-surface px-3 py-2.5 text-left text-[14px] outline-none transition focus:border-gold sm:text-[15px] ${
           selected ? "text-ink" : "text-slate"
@@ -162,6 +170,7 @@ export function FormSelect({
 
       {open ? (
         <ul
+          ref={listRef}
           id={listId}
           role="listbox"
           tabIndex={-1}
