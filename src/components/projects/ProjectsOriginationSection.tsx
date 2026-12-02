@@ -154,7 +154,7 @@ export function ProjectsOriginationSection({ section }: Props) {
           ) : null}
           <h2
             ref={titleRef}
-            className="relative self-center text-center font-serif font-light text-[20px] leading-[0.98] tracking-[-0.015em] text-navy sm:text-[40px] md:text-[70px]"
+            className="relative self-center text-center font-serif font-light text-[56px] leading-[1.05] tracking-[-0.015em] text-navy md:text-[70px] md:leading-[0.98]"
           >
             <TitleWords title={section.title} />
           </h2>

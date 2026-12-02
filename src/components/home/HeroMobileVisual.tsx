@@ -70,7 +70,7 @@ export function HeroMobileVisual({
   return (
     <div
       ref={rootRef}
-      className="relative z-10 mt-3 -mx-5 min-h-0 flex-1 overflow-visible sm:hidden"
+      className="relative z-10 mt-3 -mx-5 min-h-[42vh] flex-1 overflow-hidden sm:hidden"
     >
       {showGear ? <HeroGear placement="mobile" /> : null}
       <div

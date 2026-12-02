@@ -115,11 +115,11 @@ export function Section({
               />
             ) : null}
             {heroBottomSrc ? (
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex w-full justify-center">
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex w-full justify-center max-md:bottom-auto max-md:top-[40%] max-md:z-[1] max-md:-translate-y-1/2">
                 <VenezuelaMapOutline
                   play="enter"
                   src={heroBottomSrc}
-                  className="aspect-[997/305] w-[78%] max-w-[960px]"
+                  className="aspect-[997/305] w-[78%] max-w-[960px] max-md:w-[92%] max-md:opacity-90"
                 />
               </div>
             ) : null}
@@ -168,66 +168,28 @@ export function Section({
         </div>
       ) : (
         <>
-          {eyebrow}
+          {heroImage ? (
+            <HeroMobileVisual showGear={false} src={heroImage} alt="" />
+          ) : null}
 
-          {useTextSplit ? (
-            <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-8">
-              <TitleTag
-                className={`text-balance font-serif font-normal ${titleSize} ${colors.title} md:col-span-5`}
-              >
-                {section.title ? titleWithBreaks(section.title) : null}
-              </TitleTag>
-              <div className="space-y-5 md:col-span-7">
-                {sideParagraphs.map((p) => (
-                  <p
-                    key={p.slice(0, 40)}
-                    className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ) : (
-            (() => {
-              const titleEl = section.title ? (
+          <div
+            className={
+              heroImage
+                ? "relative z-20 shrink-0 max-md:mt-3 sm:contents"
+                : undefined
+            }
+          >
+            {eyebrow}
+
+            {useTextSplit ? (
+              <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-8">
                 <TitleTag
-                  data-hero-intro={animateIntro ? true : undefined}
-                  className={`${
-                    isHero
-                      ? "w-full max-w-none sm:max-w-[50vw]"
-                      : "max-w-[1020px]"
-                  } text-balance font-serif font-normal ${titleSize} ${colors.title}${
-                    animateIntro
-                      ? " opacity-0 will-change-transform"
-                      : ""
-                  }`}
+                  className={`text-balance font-serif font-normal ${titleSize} ${colors.title} md:col-span-5`}
                 >
-                  {titleWithBreaks(section.title)}
+                  {section.title ? titleWithBreaks(section.title) : null}
                 </TitleTag>
-              ) : null;
-
-              const subtitleEl = section.subtitle ? (
-                <p
-                  data-hero-intro={animateIntro ? true : undefined}
-                  className={`mt-4 max-w-[720px] text-balance font-serif text-[22px] leading-[1.35] sm:text-[26px] md:text-[28px] ${colors.title}${
-                    animateIntro
-                      ? " opacity-0 will-change-transform"
-                      : ""
-                  }`}
-                >
-                  {section.subtitle}
-                </p>
-              ) : null;
-
-              const paragraphsEl = fullParagraphs.length ? (
-                <div
-                  data-hero-intro={animateIntro ? true : undefined}
-                  className={`space-y-5 ${
-                    useTextSplit ? "mt-8 max-w-none" : "mt-7 max-w-[720px]"
-                  }${animateIntro ? " opacity-0 will-change-transform" : ""}`}
-                >
-                  {fullParagraphs.map((p) => (
+                <div className="space-y-5 md:col-span-7">
+                  {sideParagraphs.map((p) => (
                     <p
                       key={p.slice(0, 40)}
                       className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
@@ -236,35 +198,73 @@ export function Section({
                     </p>
                   ))}
                 </div>
-              ) : null;
+              </div>
+            ) : (
+              (() => {
+                const titleEl = section.title ? (
+                  <TitleTag
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`${
+                      isHero
+                        ? "w-full max-w-none sm:max-w-[50vw]"
+                        : "max-w-[1020px]"
+                    } text-balance font-serif font-normal ${titleSize} ${colors.title}${
+                      animateIntro
+                        ? " opacity-0 will-change-transform"
+                        : ""
+                    }`}
+                  >
+                    {titleWithBreaks(section.title)}
+                  </TitleTag>
+                ) : null;
 
-              const block = (
-                <>
-                  {titleEl}
-                  {subtitleEl}
-                  {paragraphsEl}
-                </>
-              );
+                const subtitleEl = section.subtitle ? (
+                  <p
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`mt-4 max-w-[720px] text-balance font-serif text-[22px] leading-[1.35] sm:text-[26px] md:text-[28px] ${colors.title}${
+                      animateIntro
+                        ? " opacity-0 will-change-transform"
+                        : ""
+                    }`}
+                  >
+                    {section.subtitle}
+                  </p>
+                ) : null;
 
-              return animateIntro ? (
-                <HeroTextIntro>{block}</HeroTextIntro>
-              ) : (
-                block
-              );
-            })()
-          )}
+                const paragraphsEl = fullParagraphs.length ? (
+                  <div
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`space-y-5 ${
+                      useTextSplit ? "mt-8 max-w-none" : "mt-7 max-w-[720px]"
+                    }${animateIntro ? " opacity-0 will-change-transform" : ""}`}
+                  >
+                    {fullParagraphs.map((p) => (
+                      <p
+                        key={p.slice(0, 40)}
+                        className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ) : null;
 
-          {heroImage ? (
-            <HeroMobileVisual showGear={false} src={heroImage} alt="" />
-          ) : null}
+                const block = (
+                  <>
+                    {titleEl}
+                    {subtitleEl}
+                    {paragraphsEl}
+                  </>
+                );
 
-          <div
-            className={
-              heroImage
-                ? "relative z-20 -mx-5 -mt-10 shrink-0 bg-surface px-5 pt-4 sm:mx-0 sm:mt-0 sm:bg-transparent sm:px-0 sm:pt-0 sm:contents"
-                : undefined
-            }
-          >
+                return animateIntro ? (
+                  <HeroTextIntro>{block}</HeroTextIntro>
+                ) : (
+                  block
+                );
+              })()
+            )}
+
             <SectionActions
               locale={locale}
               isDark={colors.isDark}
