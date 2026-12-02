@@ -138,7 +138,7 @@ export function Section({
               <>
                 {section.title ? (
                   <TitleTag
-                    className={`w-full text-balance font-serif font-normal md:max-w-[36rem] ${titleSize} ${colors.title}`}
+                    className={`w-full text-balance font-serif font-normal md:max-w-[36rem] ${titleSize} max-md:text-[32px] max-md:leading-[1.12] ${colors.title}`}
                   >
                     {titleWithBreaks(section.title)}
                   </TitleTag>
