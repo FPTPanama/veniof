@@ -10,7 +10,7 @@ export const page: PageContent = {
 export const partner: PartnerCopy = {
   hero: {
     eyebrow: "Alianzas",
-    title: "Tres conversaciones que queremos tener.",
+    title: "Tres conversaciones\nque queremos tener.",
     body: "VIOF se ubica entre el capital, las instituciones públicas y las empresas operadoras. Cuéntenos cuál es su conversación.",
   },
   audiences: [
@@ -25,7 +25,7 @@ export const partner: PartnerCopy = {
         "Coinversión junto a los socios y a nuestros operadores aliados",
         "Reportes institucionales y acceso directo a los socios",
       ],
-      ctaLabel: "Solicitar materiales para inversionistas",
+      ctaLabel: "Materiales para inversionistas",
       ctaHref: "contact",
       disclaimer:
         "Los materiales para inversionistas se entregan únicamente a inversionistas calificados, previa solicitud y verificación.",
@@ -44,7 +44,7 @@ export const partner: PartnerCopy = {
         "Trabajo técnico completo antes de solicitar compromisos",
         "Equipos bilingües y documentación en español e inglés",
       ],
-      ctaLabel: "Solicitar nuestra presentación institucional",
+      ctaLabel: "Presentación institucional",
       ctaHref: "contact",
     },
     {
@@ -66,5 +66,7 @@ export const partner: PartnerCopy = {
     title: "Inicie la conversación.",
     body: "Respondemos en español o en inglés.",
     email: "info@veniof.com",
+    copyLabel: "Copiar",
+    copiedLabel: "Copiado",
   },
 };

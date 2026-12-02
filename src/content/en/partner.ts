@@ -10,7 +10,7 @@ export const page: PageContent = {
 export const partner: PartnerCopy = {
   hero: {
     eyebrow: "Partner with us",
-    title: "Three conversations we want to have.",
+    title: "Three conversations\nwe want to have.",
     body: "VIOF sits between capital, public institutions and operating companies. Tell us which conversation is yours.",
   },
   audiences: [
@@ -25,7 +25,7 @@ export const partner: PartnerCopy = {
         "Co-investment alongside the principals and our operating partners",
         "Institutional reporting and direct access to the partners",
       ],
-      ctaLabel: "Request investor materials",
+      ctaLabel: "Investor materials",
       ctaHref: "contact",
       disclaimer:
         "Investor materials are provided only to qualified investors, on request and subject to verification.",
@@ -43,7 +43,7 @@ export const partner: PartnerCopy = {
         "Complete technical work before commitments are requested",
         "Bilingual teams and documentation in Spanish and English",
       ],
-      ctaLabel: "Request our institutional presentation",
+      ctaLabel: "Institutional presentation",
       ctaHref: "contact",
     },
     {
@@ -65,5 +65,7 @@ export const partner: PartnerCopy = {
     title: "Start the conversation.",
     body: "We reply in English or Spanish.",
     email: "info@veniof.com",
+    copyLabel: "Copy",
+    copiedLabel: "Copied",
   },
 };
