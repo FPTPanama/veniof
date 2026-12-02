@@ -91,6 +91,8 @@ export type PartnerCopy = {
     title: string;
     body: string;
     email: string;
+    copyLabel: string;
+    copiedLabel: string;
   };
 };
 

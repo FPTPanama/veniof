@@ -1,6 +1,5 @@
 import type { PartnerAudience } from "@/content";
 import type { Locale } from "@/content";
-import { SectionShell } from "../section-ui";
 import { PartnerAudienceBlock } from "./PartnerAudienceBlock";
 
 type Props = {
@@ -10,15 +9,18 @@ type Props = {
 
 export function PartnerAudiencesSection({ audiences, locale }: Props) {
   return (
-    <SectionShell variant="light">
-      {audiences.map((audience, index) => (
-        <PartnerAudienceBlock
-          key={audience.id}
-          audience={audience}
-          locale={locale}
-          bordered={index > 0}
-        />
-      ))}
-    </SectionShell>
+    <section className="bg-surface px-5 md:px-0">
+      <div className="mx-auto max-w-[1200px]">
+        {audiences.map((audience, index) => (
+          <PartnerAudienceBlock
+            key={audience.id}
+            audience={audience}
+            locale={locale}
+            index={index}
+            total={3}
+          />
+        ))}
+      </div>
+    </section>
   );
 }

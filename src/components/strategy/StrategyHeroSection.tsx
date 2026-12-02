@@ -12,6 +12,8 @@ import { SectionActions } from "../section-ui";
 type BackdropImage = {
   src: string;
   frontSrc?: string;
+  /** Zoom-out on hover without swapping to frontSrc. */
+  zoomOnHover?: boolean;
   alt?: string;
   role?: string;
   href?: string;
@@ -22,6 +24,14 @@ type Props = {
   locale: Locale;
   /** When set (e.g. team), replaces the single worker image with a full-bleed column grid. */
   backdropImages?: BackdropImage[];
+  /** Strategy layout without the centered worker image (e.g. partner). */
+  hideImage?: boolean;
+  /** Keep title/subtitle overlay on top of the image grid (partner). */
+  showTitleOverlay?: boolean;
+  /** Show name/role captions on each grid image. Defaults to true. */
+  showImageLabels?: boolean;
+  /** Hide the decorative HeroGear. */
+  hideGear?: boolean;
 };
 
 const DEFAULT_HERO_IMAGE = "/strategy/obrero_dorado.webp";
@@ -57,6 +67,10 @@ export function StrategyHeroSection({
   section,
   locale,
   backdropImages,
+  hideImage = false,
+  showTitleOverlay = false,
+  showImageLabels = true,
+  hideGear = false,
 }: Props) {
   const rootRef = useRef<HTMLElement>(null);
   const parallaxRef = useRef<HTMLDivElement>(null);
@@ -67,13 +81,16 @@ export function StrategyHeroSection({
   const quoteBy = section.callout;
   const heroImage = section.image ?? DEFAULT_HERO_IMAGE;
   const useImageGrid = (backdropImages?.length ?? 0) > 0;
+  const showWorkerImage = !hideImage && !useImageGrid;
+  const showOverlay = !useImageGrid || showTitleOverlay;
+  const centerCopy = hideImage || showTitleOverlay;
 
   useEffect(() => {
     const root = rootRef.current;
     const parallax = parallaxRef.current;
     const title = titleRef.current;
     const copy = copyRef.current;
-    if (!root || !parallax) return;
+    if (!root) return;
 
     const words = title?.querySelectorAll<HTMLElement>("[data-hero-word]");
     const copyTexts = copy?.querySelectorAll<HTMLElement>(
@@ -115,24 +132,26 @@ export function StrategyHeroSection({
       gsap.registerPlugin(ScrollTrigger, ScrollSmoother);
 
       ctx = gsap.context(() => {
-        const smoother = ScrollSmoother.get();
-        if (smoother) {
-          smoother.effects(parallax, { speed: 0.7 });
-        } else {
-          gsap.fromTo(
-            parallax,
-            { yPercent: -10 },
-            {
-              yPercent: 10,
-              ease: "none",
-              scrollTrigger: {
-                trigger: root,
-                start: "top bottom",
-                end: "bottom top",
-                scrub: true,
+        if (parallax) {
+          const smoother = ScrollSmoother.get();
+          if (smoother) {
+            smoother.effects(parallax, { speed: 0.7 });
+          } else {
+            gsap.fromTo(
+              parallax,
+              { yPercent: -10 },
+              {
+                yPercent: 10,
+                ease: "none",
+                scrollTrigger: {
+                  trigger: root,
+                  start: "top bottom",
+                  end: "bottom top",
+                  scrub: true,
+                },
               },
-            },
-          );
+            );
+          }
         }
 
         if (words?.length && title) {
@@ -224,6 +243,11 @@ export function StrategyHeroSection({
                 const canHoverSwap = Boolean(
                   image.frontSrc && image.frontSrc !== image.src,
                 );
+                const canZoom =
+                  canHoverSwap || Boolean(image.zoomOnHover);
+                const hoverSrc = canHoverSwap
+                  ? image.frontSrc!
+                  : image.src;
                 const className =
                   "group relative h-full min-w-0 min-h-0 flex-1 basis-0 overflow-hidden pointer-events-auto opacity-100 transition-[flex-grow,opacity] duration-300 ease-out hover:flex-[1.2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
@@ -234,17 +258,17 @@ export function StrategyHeroSection({
                       alt=""
                       fill
                       priority={index < 2}
-                      sizes="(max-width: 1200px) 25vw, 300px"
+                      sizes="(max-width: 1200px) 33vw, 400px"
                       className={`object-cover object-center ${
-                        canHoverSwap ? "group-hover:opacity-0" : ""
+                        canZoom ? "group-hover:opacity-0" : ""
                       }`}
                     />
-                    {canHoverSwap && image.frontSrc ? (
+                    {canZoom ? (
                       <Image
-                        src={image.frontSrc}
+                        src={hoverSrc}
                         alt=""
                         fill
-                        sizes="(max-width: 1200px) 25vw, 300px"
+                        sizes="(max-width: 1200px) 33vw, 400px"
                         className="object-cover object-center scale-[1.35] opacity-0 transition-transform duration-500 ease-in-out group-hover:scale-100 group-hover:opacity-100"
                       />
                     ) : null}
@@ -252,7 +276,7 @@ export function StrategyHeroSection({
                       aria-hidden
                       className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[42%] bg-gradient-to-t from-surface from-[15%] via-surface/75 via-[50%] to-transparent"
                     />
-                    {image.alt || image.role ? (
+                    {showImageLabels && (image.alt || image.role) ? (
                       <div className="absolute bottom-[10%] left-2 z-10 max-w-[calc(100%-1rem)] sm:left-3">
                         {image.alt ? (
                           <span className="block font-serif text-[14px] leading-snug font-black text-navy sm:text-[16px] md:text-[18px]">
@@ -274,6 +298,7 @@ export function StrategyHeroSection({
                     <Link
                       key={image.src}
                       href={image.href}
+                      aria-label={image.alt}
                       data-team-hero-block={index}
                       className={className}
                     >
@@ -294,7 +319,7 @@ export function StrategyHeroSection({
               })}
             </div>
           </div>
-        ) : (
+        ) : showWorkerImage ? (
           <div className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center">
             <div className="relative h-[80%] w-[min(88%,640px)] sm:w-[min(72%,700px)] md:w-[min(62%,760px)]">
               <div
@@ -313,14 +338,22 @@ export function StrategyHeroSection({
               </div>
             </div>
           </div>
-        )}
+        ) : null}
 
-        {!useImageGrid ? (
-          <div className="pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch justify-center overflow-hidden">
+        {showOverlay ? (
+          <div
+            className={`pointer-events-none absolute inset-0 z-2 flex flex-col items-stretch justify-center overflow-hidden ${
+              showTitleOverlay ? "px-5 sm:px-8 md:px-12" : ""
+            }`}
+          >
             {section.title ? (
               <h1
                 ref={titleRef}
-                className="relative z-1 self-center text-center text-[40px] leading-[0.98] tracking-[-0.015em] font-serif font-light text-navy sm:text-[80px] md:text-[140px]"
+                className={`relative z-1 self-center text-center leading-[0.98] tracking-[-0.015em] font-serif font-light text-navy ${
+                  showTitleOverlay
+                    ? "text-[34px] sm:text-[64px] md:text-[110px]"
+                    : "text-[40px] sm:text-[80px] md:text-[140px]"
+                }`}
               >
                 <TitleWords title={section.title} />
               </h1>
@@ -329,12 +362,16 @@ export function StrategyHeroSection({
             {body || quote ? (
               <div
                 ref={copyRef}
-                className="relative z-1 mt-5 w-full max-w-136 self-start bg-surface p-4 opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] sm:mt-6"
+                className={`relative z-1 mt-5 w-full max-w-136 opacity-0 border-b-2 border-gold will-change-[clip-path,opacity] sm:mt-6 ${
+                  showTitleOverlay ? "p-0" : "bg-surface p-4"
+                } ${centerCopy ? "self-center" : "self-start"}`}
               >
                 {body ? (
                   <p
                     data-hero-copy-text
-                    className="text-left font-serif text-[19px] leading-[1.5] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] md:text-[23px]"
+                    className={`font-serif text-[19px] leading-[1.5] text-navy opacity-0 will-change-[transform,opacity] sm:text-[21px] md:text-[23px] ${
+                      centerCopy ? "text-center" : "text-left"
+                    }`}
                   >
                     {body}
                   </p>
@@ -382,10 +419,12 @@ export function StrategyHeroSection({
               />
             </div>
 
-            <HeroGear
-              tone="surface"
-              className="absolute top-1/2 left-1/2 z-0 aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%]"
-            />
+            {!hideGear ? (
+              <HeroGear
+                tone="surface"
+                className="absolute top-1/2 left-1/2 z-0 aspect-square w-[min(780px,85vw)] -translate-x-1/2 -translate-y-[10%]"
+              />
+            ) : null}
           </div>
         ) : null}
       </div>

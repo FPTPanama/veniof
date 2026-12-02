@@ -13,15 +13,19 @@ export function PartnerPage({ locale }: Props) {
   return (
     <>
       <PartnerHeroSection
+        locale={locale}
         eyebrow={hero.eyebrow}
         title={hero.title}
         body={hero.body}
+        audiences={audiences}
       />
       <PartnerAudiencesSection audiences={audiences} locale={locale} />
       <PartnerStartSection
         title={start.title}
         body={start.body}
         email={start.email}
+        copyLabel={start.copyLabel}
+        copiedLabel={start.copiedLabel}
       />
     </>
   );
