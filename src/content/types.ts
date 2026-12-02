@@ -152,6 +152,12 @@ export type SiteCopy = {
     sending: string;
     success: string;
     error: string;
+    thankYou: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      cta: string;
+    };
     officesTitle: string;
     emailTitle: string;
     investorEmailLabel: string;

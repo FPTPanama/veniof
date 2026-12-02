@@ -157,6 +157,25 @@ h3.font-serif {
   background: color-mix(in srgb, var(--gold) 35%, transparent);
 }
 
+/* Custom select menu scrollbar: track = canvas/surface, thumb = ink */
+.form-select-menu {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--surface);
+}
+
+.form-select-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-select-menu::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+.form-select-menu::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--surface);
+}
+
 /* ScrollSmoother pins #smooth-wrapper. The header stays put only if it is
    outside the transformed content and taken out of flow. */
 #smooth-wrapper {
