@@ -48,8 +48,8 @@ export function PageSections({ locale, pageKey }: Props) {
               locale={locale}
               animateIntro
               heroBottomSrc="/shared/venezuela_norte.svg"
-              shellClassName="box-border flex h-[calc(100dvh-var(--site-header-height,6.5rem))] flex-col justify-center !px-5 !py-0 sm:!px-5 md:!px-0"
-              contentClassName="flex w-full flex-col justify-center"
+              shellClassName="box-border flex h-[calc(100dvh-var(--site-header-height,6.5rem))] flex-col !px-5 !py-4 sm:!px-5 sm:!py-0 sm:justify-center md:!px-0"
+              contentClassName="flex h-full min-h-0 w-full flex-col max-md:justify-start sm:justify-center"
             />
           );
         }
