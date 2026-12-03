@@ -123,9 +123,9 @@ export function HomeImageBreak({ section }: Props) {
             src={image}
             alt=""
             fill
-            sizes="(max-width: 1200px) 100vw, 1200px"
+            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1200px"
+            quality={65}
             className="object-cover object-center"
-            priority={false}
           />
         </div>
         <div

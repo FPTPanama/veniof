@@ -81,7 +81,8 @@ export function HeroMobileVisual({
           src={src}
           alt={alt}
           fill
-          priority
+          fetchPriority="high"
+          loading="eager"
           sizes="100vw"
           className="object-contain object-bottom"
         />
