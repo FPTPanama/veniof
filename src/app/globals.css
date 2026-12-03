@@ -8,7 +8,8 @@
   --ink: var(--navy);
   --line: color-mix(in srgb, var(--navy) 16%, transparent);
   --slate: color-mix(in srgb, var(--navy) 72%, var(--surface));
-  --muted: color-mix(in srgb, var(--navy) 55%, var(--surface));
+  /* Keep ≥4.5:1 contrast on --surface for body/muted copy (Lighthouse a11y). */
+  --muted: color-mix(in srgb, var(--navy) 70%, var(--surface));
   --navy-deep: var(--navy);
   --navy-line: var(--line);
   --gold-light: var(--gold);

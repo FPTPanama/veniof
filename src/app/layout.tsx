@@ -1,6 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import { headers } from "next/headers";
 import localFont from "next/font/local";
 import { Gelasio, Libre_Franklin } from "next/font/google";
+import { isLocale } from "@/content";
+import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
 const gelasio = Gelasio({
@@ -8,6 +11,7 @@ const gelasio = Gelasio({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   style: ["normal", "italic"],
+  display: "swap",
 });
 
 const barlow = localFont({
@@ -35,30 +39,54 @@ const libre = Libre_Franklin({
   variable: "--font-libre",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://veniof.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "VIOF | Venezuela Infrastructure Opportunity Fund",
-    template: "%s · VIOF",
+    default: SITE_NAME_FULL,
+    template: `%s · ${SITE_NAME}`,
   },
   description:
     "VIOF is a US-managed investment fund. We partner with proven operators and Venezuelan institutions to rehabilitate essential industrial and infrastructure assets.",
+  applicationName: SITE_NAME,
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
-    siteName: "VIOF",
-    images: [{ url: "/share.png", width: 1200, height: 630 }],
+    siteName: SITE_NAME,
+    images: [
+      {
+        url: "/share.png",
+        width: 1200,
+        height: 630,
+        alt: SITE_NAME_FULL,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    images: ["/share.png"],
   },
   icons: {
-    icon: "/favicon.svg",
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#eef0f3",
+};
+
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  const headerList = await headers();
+  const rawLocale = headerList.get("x-locale") ?? "en";
+  const lang = isLocale(rawLocale) ? rawLocale : "en";
+
   return (
     <html
+      lang={lang}
       className={`${gelasio.variable} ${barlow.variable} ${dm.variable} ${libre.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col font-sans">{children}</body>
