@@ -1,16 +1,25 @@
 import type { Metadata, Viewport } from "next";
 import { headers } from "next/headers";
 import localFont from "next/font/local";
-import { Gelasio, Libre_Franklin } from "next/font/google";
 import { isLocale } from "@/content";
 import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
-const gelasio = Gelasio({
+/** Self-hosted (was next/font/google) so Netlify builds never depend on fonts.googleapis.com. */
+const gelasio = localFont({
+  src: [
+    {
+      path: "../fonts/Gelasio-Variable.ttf",
+      weight: "400 600",
+      style: "normal",
+    },
+    {
+      path: "../fonts/Gelasio-Italic-Variable.ttf",
+      weight: "400 600",
+      style: "italic",
+    },
+  ],
   variable: "--font-gelasio",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -35,10 +44,15 @@ const dm = localFont({
   display: "swap",
 });
 
-const libre = Libre_Franklin({
+const libre = localFont({
+  src: [
+    {
+      path: "../fonts/LibreFranklin-Variable.ttf",
+      weight: "400 700",
+      style: "normal",
+    },
+  ],
   variable: "--font-libre",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
