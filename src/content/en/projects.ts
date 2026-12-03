@@ -6,11 +6,15 @@ export const page: PageContent = {
   sections: [
   {
     eyebrow: "Projects",
-    title: "A pipeline today. A portfolio as projects close.",
+    title: "A pipeline today.",
     titleAs: "h1",
     paragraphs: [
-      "VIOF is in its development stage. Our first projects are advancing through diligence and negotiation with partners who operate at this scale, and this page will grow as they reach close.",
+      "VIOF is in its development stage. Our first projects are advancing through diligence and negotiation with partners who operate at this scale.",
     ],
+    ctas: [
+      { label: "Talk about an asset", href: "partner" as const },
+    ],
+    image: "/projects/ingeniero_proyectos_4.webp",
     variant: "navy" as const,
   },
   {
@@ -45,21 +49,25 @@ export const page: PageContent = {
     title: "From first conversation to first production.",
     titleAs: "h2",
     paragraphs: [
-      "It starts with origination — opportunities from our own operating network and from partners who know the assets — then diligence: site visits, technical audits and commercial models led by engineers and operators, with formal information requests to each entity. Once a partnership agreement sets roles, production sharing, pricing and governance with the asset owner and operator, agreements are made contingent on the US and Venezuelan authorizations each project requires. Capital is then released in tranches or cycles against verified milestones, and the relationship continues through joint governance, transparent reporting and continuous improvement for the life of the agreement.",
+      "Then diligence: site visits, technical audits and commercial models led by engineers and operators, with formal information requests to each entity.",
+      "Once a partnership agreement sets roles, production sharing, pricing and governance with the asset owner and operator, agreements are made contingent on the US and Venezuelan authorizations each project requires.",
+      "Capital is then released in tranches or cycles against verified milestones, and the relationship continues through joint governance, transparent reporting and continuous improvement for the life of the agreement.",
     ],
     variant: "navy" as const,
   },
   {
-    eyebrow: "Principals' track record",
-    title: "What our principals have delivered.",
+    eyebrow: "It starts with origination",
+    title:
+      "Opportunities from our own operating network and from partners who know the assets.",
     titleAs: "h2",
-    paragraphs: [
-      "The following describes prior and ongoing work of VIOF's principals through their own companies. These are not investments of the fund.",
-    ],
+    variant: "light" as const,
+  },
+  {
     cards: [
       {
         title: "US$600MM+ in heavy steel projects",
         body: "Bridges, industrial structures, pressure vessels and offshore structures sold and managed in a heavy steel manufacturing business serving industrial and commercial clients, including the infrastructure of the basic industries. One of VIOF's partners oversaw the fabrication, transport, installation and commissioning of the first offshore platform built in Venezuela.",
+        image: "/projects/suministro_industrial.webp",
       },
       {
         title: "Steel distribution and river logistics",
@@ -68,38 +76,35 @@ export const page: PageContent = {
       {
         title: "Industrial supply and procurement",
         body: "Close to twenty years serving industrial and energy operators through procurement, logistics and trading companies with operations in Caracas, Puerto Ordaz, Panama and the United States.",
+        image: "/projects/suministro_industrial.webp",
       },
       {
         title: "Hotel and retail development",
         body: "A 172-room Four Points by Sheraton hotel, event hall and retail center in Georgetown, with a construction loan from IDB Invest.",
+        image: "/projects/hotel_four_points.webp",
       },
       {
         title: "Government office complex",
         body: "Turnkey design-build of a central office complex designed for 6,000 public employees in Georgetown.",
+        image: "/projects/oficinas_gubernamentales.webp",
       },
       {
         title: "Cricket stadium",
         body: "Turnkey design-build of a 7,350-seat stadium in Berbice.",
+        image: "/projects/estadio_criquet.webp",
       },
       {
         title: "Heavy steel fabrication",
         body: "Senior roles at Owen Steel Company in Columbia, South Carolina, since 2004, including chief financial officer, chief operating officer, director and board advisor. Company projects in that period include the Bank of America Tower in Midtown Manhattan and the 9/11 Memorial and Museum.",
+        image: "/projects/acero_pesado.webp",
       },
       {
         title: "Residential development",
         body: "A real estate investment company led by VIOF partners, with sales of high-end single-family homes in South Florida in excess of US$150 million.",
+        image: "/projects/complejo_residencial.webp",
       },
     ],
     variant: "muted" as const,
-  },
-  {
-    eyebrow: "Fund portfolio",
-    title: "Case studies will appear here.",
-    titleAs: "h2",
-    paragraphs: [
-      "As projects reach close and our partners authorize disclosure, each will be published with its scope, partners, structure and results.",
-    ],
-    variant: "light" as const,
   },
   ],
 };

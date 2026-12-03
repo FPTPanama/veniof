@@ -2,7 +2,12 @@ import { ArrowRight, CirclePlus } from "lucide-react";
 import type { Section as SectionData } from "@/content/types";
 import { type Locale } from "@/content";
 import { BridgeGraphic } from "./BridgeGraphic";
+import { HeroGirlBackdrop } from "./home/HeroGirlBackdrop";
+import { HeroMobileVisual } from "./home/HeroMobileVisual";
+import { HeroTextIntro } from "./home/HeroTextIntro";
+import { VenezuelaMapOutline } from "./home/VenezuelaMapOutline";
 import {
+  NumberedFeatureCards,
   SectionActions,
   SectionEyebrow,
   SectionShell,
@@ -14,6 +19,13 @@ type Props = {
   section: SectionData;
   locale: Locale;
   showBridge?: boolean;
+  /** Extra classes for SectionShell (layout only). */
+  shellClassName?: string;
+  contentClassName?: string;
+  /** Same entrance as the home hero (title + body). */
+  animateIntro?: boolean;
+  /** Decorative asset pinned to the bottom of a hero (e.g. map outline). */
+  heroBottomSrc?: string;
 };
 
 function titleWithBreaks(title: string) {
@@ -25,7 +37,15 @@ function titleWithBreaks(title: string) {
   ));
 }
 
-export function Section({ section, locale, showBridge = false }: Props) {
+export function Section({
+  section,
+  locale,
+  showBridge = false,
+  shellClassName = "",
+  contentClassName = "",
+  animateIntro = false,
+  heroBottomSrc,
+}: Props) {
   const variant = section.variant ?? "light";
   const colors = sectionColors(variant);
 
@@ -72,34 +92,179 @@ export function Section({ section, locale, showBridge = false }: Props) {
       : paragraphs;
 
   const eyebrow = section.eyebrow ? (
-    <SectionEyebrow colorClass={colors.eyebrow}>{section.eyebrow}</SectionEyebrow>
+    <SectionEyebrow colorClass={colors.eyebrow}>
+      {section.eyebrow}
+    </SectionEyebrow>
   ) : null;
 
+  const heroImage = isHero ? section.image : undefined;
+
   return (
-    <SectionShell variant={variant}>
-      {isNumberedFeatures ? (
-        <div className="grid grid-cols-1 items-start gap-12 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-5">
-            {eyebrow}
-            {section.title ? (
-              <TitleTag
-                className={`text-balance font-serif font-normal ${titleSize} ${colors.title}`}
-              >
-                {titleWithBreaks(section.title)}
-              </TitleTag>
+    <SectionShell
+      variant={variant}
+      className={shellClassName}
+      contentClassName={contentClassName}
+      backdrop={
+        heroImage || heroBottomSrc ? (
+          <>
+            {heroImage ? (
+              <HeroGirlBackdrop
+                src={heroImage}
+                alt=""
+                imageClassName="origin-bottom-right object-contain object-bottom-right scale-[1.12]"
+              />
             ) : null}
-            {paragraphs.length ? (
-              <div className="mt-7 space-y-5">
-                {paragraphs.map((p) => (
-                  <p
-                    key={p.slice(0, 40)}
-                    className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
-                  >
-                    {p}
-                  </p>
-                ))}
+            {heroBottomSrc ? (
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 flex w-full justify-center max-md:bottom-auto max-md:top-[40%] max-md:z-[1] max-md:-translate-y-1/2">
+                <VenezuelaMapOutline
+                  play="enter"
+                  src={heroBottomSrc}
+                  className="aspect-[997/305] w-[78%] max-w-[960px] max-md:w-[92%] max-md:opacity-90"
+                />
               </div>
             ) : null}
+          </>
+        ) : undefined
+      }
+    >
+      {isNumberedFeatures ? (
+        <div>
+          {eyebrow}
+          <NumberedFeatureCards
+            cards={cards}
+            titleClassName={colors.itemTitle}
+            bodyClassName={colors.itemBody}
+            heading={
+              <>
+                {section.title ? (
+                  <TitleTag
+                    className={`w-full text-balance font-serif font-normal md:max-w-[36rem] ${titleSize} max-md:text-[32px] max-md:leading-[1.12] ${colors.title}`}
+                  >
+                    {titleWithBreaks(section.title)}
+                  </TitleTag>
+                ) : null}
+                {paragraphs.length ? (
+                  <div className="mt-7 max-w-[40rem] space-y-5">
+                    {paragraphs.map((p) => (
+                      <p
+                        key={p.slice(0, 40)}
+                        className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ) : null}
+                <SectionActions
+                  locale={locale}
+                  isDark={colors.isDark}
+                  ctas={section.ctas}
+                  links={section.links}
+                  {...heroCtaIcons}
+                />
+              </>
+            }
+          />
+        </div>
+      ) : (
+        <>
+          {heroImage ? (
+            <HeroMobileVisual showGear={false} src={heroImage} alt="" />
+          ) : null}
+
+          <div
+            className={
+              heroImage
+                ? "relative z-20 shrink-0 max-md:mt-3 sm:contents"
+                : undefined
+            }
+          >
+            {eyebrow}
+
+            {useTextSplit ? (
+              <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-8">
+                <TitleTag
+                  className={`text-balance font-serif font-normal ${titleSize} ${colors.title} md:col-span-5`}
+                >
+                  {section.title ? titleWithBreaks(section.title) : null}
+                </TitleTag>
+                <div className="space-y-5 md:col-span-7">
+                  {sideParagraphs.map((p) => (
+                    <p
+                      key={p.slice(0, 40)}
+                      className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
+                    >
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              (() => {
+                const titleEl = section.title ? (
+                  <TitleTag
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`${
+                      isHero
+                        ? "w-full max-w-none sm:max-w-[50vw]"
+                        : "max-w-[1020px]"
+                    } text-balance font-serif font-normal ${titleSize} ${colors.title}${
+                      animateIntro
+                        ? " opacity-0 will-change-transform"
+                        : ""
+                    }`}
+                  >
+                    {titleWithBreaks(section.title)}
+                  </TitleTag>
+                ) : null;
+
+                const subtitleEl = section.subtitle ? (
+                  <p
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`mt-4 max-w-[720px] text-balance font-serif text-[22px] leading-[1.35] sm:text-[26px] md:text-[28px] ${colors.title}${
+                      animateIntro
+                        ? " opacity-0 will-change-transform"
+                        : ""
+                    }`}
+                  >
+                    {section.subtitle}
+                  </p>
+                ) : null;
+
+                const paragraphsEl = fullParagraphs.length ? (
+                  <div
+                    data-hero-intro={animateIntro ? true : undefined}
+                    className={`space-y-5 ${
+                      useTextSplit ? "mt-8 max-w-none" : "mt-7 max-w-[720px]"
+                    }${animateIntro ? " opacity-0 will-change-transform" : ""}`}
+                  >
+                    {fullParagraphs.map((p) => (
+                      <p
+                        key={p.slice(0, 40)}
+                        className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
+                      >
+                        {p}
+                      </p>
+                    ))}
+                  </div>
+                ) : null;
+
+                const block = (
+                  <>
+                    {titleEl}
+                    {subtitleEl}
+                    {paragraphsEl}
+                  </>
+                );
+
+                return animateIntro ? (
+                  <HeroTextIntro>{block}</HeroTextIntro>
+                ) : (
+                  block
+                );
+              })()
+            )}
+
             <SectionActions
               locale={locale}
               isDark={colors.isDark}
@@ -108,99 +273,6 @@ export function Section({ section, locale, showBridge = false }: Props) {
               {...heroCtaIcons}
             />
           </div>
-
-          <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 md:col-span-7">
-            {cards.map((card, index) => {
-              const topRow = index < 2;
-              return (
-                <article
-                  key={card.title}
-                  className={`py-7 ${topRow ? `border-b ${colors.itemRule}` : "pt-8"} ${
-                    index % 2 === 0 ? "sm:pr-8" : "sm:pl-8"
-                  }`}
-                >
-                  <div className="font-serif text-[18px] text-ink">
-                    {index + 1}
-                  </div>
-                  <h3
-                    className={`mt-3 font-serif text-[22px] leading-snug ${colors.itemTitle}`}
-                  >
-                    {card.title}
-                  </h3>
-                  {card.body ? (
-                    <p
-                      className={`mt-3 text-[15.5px] leading-[1.6] ${colors.itemBody}`}
-                    >
-                      {card.body}
-                    </p>
-                  ) : null}
-                </article>
-              );
-            })}
-          </div>
-        </div>
-      ) : (
-        <>
-          {eyebrow}
-
-          {useTextSplit ? (
-            <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-12 md:gap-8">
-              <TitleTag
-                className={`text-balance font-serif font-normal ${titleSize} ${colors.title} md:col-span-5`}
-              >
-                {section.title ? titleWithBreaks(section.title) : null}
-              </TitleTag>
-              <div className="space-y-5 md:col-span-7">
-                {sideParagraphs.map((p) => (
-                  <p
-                    key={p.slice(0, 40)}
-                    className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
-                  >
-                    {p}
-                  </p>
-                ))}
-              </div>
-            </div>
-          ) : section.title ? (
-            <TitleTag
-              className={`max-w-[1020px] text-balance font-serif font-normal ${titleSize} ${colors.title}`}
-            >
-              {titleWithBreaks(section.title)}
-            </TitleTag>
-          ) : null}
-
-          {section.subtitle ? (
-            <p
-              className={`mt-4 max-w-[720px] text-balance font-serif text-[22px] leading-[1.35] sm:text-[26px] md:text-[28px] ${colors.title}`}
-            >
-              {section.subtitle}
-            </p>
-          ) : null}
-
-          {fullParagraphs.length ? (
-            <div
-              className={`space-y-5 ${
-                useTextSplit ? "mt-8 max-w-none" : "mt-7 max-w-[720px]"
-              }`}
-            >
-              {fullParagraphs.map((p) => (
-                <p
-                  key={p.slice(0, 40)}
-                  className={`text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
-                >
-                  {p}
-                </p>
-              ))}
-            </div>
-          ) : null}
-
-          <SectionActions
-            locale={locale}
-            isDark={colors.isDark}
-            ctas={section.ctas}
-            links={section.links}
-            {...heroCtaIcons}
-          />
         </>
       )}
 
@@ -238,7 +310,11 @@ export function Section({ section, locale, showBridge = false }: Props) {
           </div>
         ) : (
           <div
-            className={`mt-14 grid gap-6 ${
+            className={`${
+              section.title || section.eyebrow || paragraphs.length
+                ? "mt-14"
+                : ""
+            } grid gap-6 ${
               cards.length >= 4
                 ? "md:grid-cols-2 xl:grid-cols-4"
                 : cards.length === 3
@@ -249,7 +325,7 @@ export function Section({ section, locale, showBridge = false }: Props) {
             {cards.map((card) => (
               <article
                 key={card.title}
-                className="border-t border-line bg-transparent pt-8"
+                className="bg-transparent"
               >
                 <h3 className={`font-serif text-[20px] ${colors.cardTitle}`}>
                   {card.title}

@@ -1,32 +1,57 @@
-import {
-  SectionEyebrow,
-  SectionShell,
-  sectionColors,
-  titleSizeClass,
-} from "../section-ui";
+"use client";
+
+import type { Locale, PartnerAudience } from "@/content";
+import { pagePath } from "@/content";
+import { StrategyHeroSection } from "../strategy/StrategyHeroSection";
 
 type Props = {
   eyebrow: string;
   title: string;
   body: string;
+  locale: Locale;
+  audiences: PartnerAudience[];
 };
 
-export function PartnerHeroSection({ eyebrow, title, body }: Props) {
-  const colors = sectionColors("navy");
+const AUDIENCE_IMAGES: Record<string, string> = {
+  investors: "/partner/inversionistas_gold.webp",
+  government: "/partner/gobierno_gold.webp",
+  operators: "/partner/socios_gold.webp",
+};
+
+export function PartnerHeroSection({
+  eyebrow,
+  title,
+  body,
+  locale,
+  audiences,
+}: Props) {
+  const backdropImages = audiences
+    .map((audience) => {
+      const src = AUDIENCE_IMAGES[audience.id];
+      if (!src) return null;
+      return {
+        src,
+        zoomOnHover: true,
+        alt: audience.title,
+        href: `${pagePath(locale, "partner")}#${audience.id}`,
+      };
+    })
+    .filter((image): image is NonNullable<typeof image> => Boolean(image));
 
   return (
-    <SectionShell variant="navy">
-      <SectionEyebrow colorClass={colors.eyebrow}>{eyebrow}</SectionEyebrow>
-      <h1
-        className={`max-w-[1020px] text-balance font-serif font-normal ${titleSizeClass("h1")} ${colors.title}`}
-      >
-        {title}
-      </h1>
-      <p
-        className={`mt-7 max-w-[720px] text-pretty font-serif text-[18px] leading-[1.6] md:text-[19px] ${colors.body}`}
-      >
-        {body}
-      </p>
-    </SectionShell>
+    <StrategyHeroSection
+      locale={locale}
+      backdropImages={backdropImages}
+      showTitleOverlay
+      showImageLabels={false}
+      hideGear
+      section={{
+        eyebrow,
+        title,
+        titleAs: "h1",
+        paragraphs: [body],
+        variant: "navy",
+      }}
+    />
   );
 }

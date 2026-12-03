@@ -75,6 +75,12 @@ export const site: SiteCopy = {
     sending: "Sending…",
     success: "Thank you. We will reply shortly.",
     error: "Something went wrong. Please email info@veniof.com directly.",
+    thankYou: {
+      eyebrow: "Message sent",
+      title: "Thank you for reaching out.",
+      body: "We received your message. We will reply shortly, in English or Spanish.",
+      cta: "Send another message",
+    },
     officesTitle: "Offices",
     emailTitle: "Email",
     investorEmailLabel: "Investor relations",

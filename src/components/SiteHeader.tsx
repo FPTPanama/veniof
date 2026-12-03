@@ -52,7 +52,6 @@ export function SiteHeader({ locale, active }: Props) {
           <Link
             href={pagePath(locale, "home")}
             className="flex min-h-11 min-w-0 flex-1 items-center gap-3 md:gap-4"
-            aria-label={site.brandFull}
             onClick={() => setOpen(false)}
           >
             <BrandMark size={50} className="hidden shrink-0" />
@@ -98,8 +97,8 @@ export function SiteHeader({ locale, active }: Props) {
               href={pagePath(other, active)}
               className="px-2 py-1.5 text-[12px] font-semibold tracking-wide text-ink shadow-[inset_0_-2px_0_#C19B61]"
               hrefLang={other}
-              aria-label={`Switch to ${site.langSwitch[other]}`}
-              title={site.langSwitch[other]}
+              aria-label={`${site.langSwitch[locale]} · ${other === "es" ? "Español" : "English"}`}
+              title={other === "es" ? "Español" : "English"}
             >
               {site.langSwitch[locale]}
             </Link>
@@ -161,7 +160,7 @@ export function SiteHeader({ locale, active }: Props) {
                 tabIndex={open ? 0 : -1}
                 className={`inline-flex min-h-14 items-center text-right text-[18px] uppercase tracking-[0.08em] ${
                   isActive
-                    ? "font-semibold text-ink shadow-[inset_-3px_0_0_#C19B61]"
+                    ? "pr-4 font-semibold text-ink shadow-[inset_-3px_0_0_#C19B61]"
                     : "font-medium text-ink/80"
                 }`}
                 onClick={() => setOpen(false)}

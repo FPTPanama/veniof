@@ -33,17 +33,17 @@ export const page: PageContent = {
       {
         title: "River logistics",
         body: "River bulk transport and heavy lifting equipment in active service on the **Orinoco**.",
-        image: "/mineral.webp",
+        image: "/shared/mineral.webp",
       },
       {
         title: "Trading",
         body: "Ongoing trading in minerals, raw materials and finished products into regional and international markets.",
-        image: "/mineral.webp",
+        image: "/shared/mineral.webp",
       },
       {
         title: "Local knowledge",
         body: "First-hand knowledge of the industries we target, built over years of direct work in **Venezuela** and the region.",
-        image: "/aluminio.webp",
+        image: "/home/aluminio.webp",
       },
     ],
     variant: "light" as const,
@@ -115,7 +115,7 @@ export const page: PageContent = {
       "Rehabilitate what already exists — plants, corridors and terminals — to return production to international markets.",
     ],
     // Placeholder: swap when a dedicated break image is ready.
-    image: "/mineral.webp",
+    image: "/shared/mineral.webp",
     variant: "navy" as const,
   },
   {

@@ -30,6 +30,8 @@ export type PrivacyCopy = {
 export type ContentLink = {
   label: string;
   href: PageKey;
+  /** Optional in-page anchor (e.g. first team member slug). */
+  hash?: string;
 };
 
 export type ContentCard = {
@@ -89,6 +91,8 @@ export type PartnerCopy = {
     title: string;
     body: string;
     email: string;
+    copyLabel: string;
+    copiedLabel: string;
   };
 };
 
@@ -103,6 +107,8 @@ export type TeamMember = {
   imagePerfilSrc?: string;
   /** Home-grid portrait revealed on hover. */
   imageFrontSrc?: string;
+  /** Full-bleed team hero column portrait. */
+  imageHeroSrc?: string;
   paragraphs: string[];
   credentials: string[];
 };
@@ -146,6 +152,12 @@ export type SiteCopy = {
     sending: string;
     success: string;
     error: string;
+    thankYou: {
+      eyebrow: string;
+      title: string;
+      body: string;
+      cta: string;
+    };
     officesTitle: string;
     emailTitle: string;
     investorEmailLabel: string;

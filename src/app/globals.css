@@ -8,7 +8,8 @@
   --ink: var(--navy);
   --line: color-mix(in srgb, var(--navy) 16%, transparent);
   --slate: color-mix(in srgb, var(--navy) 72%, var(--surface));
-  --muted: color-mix(in srgb, var(--navy) 55%, var(--surface));
+  /* Keep ≥4.5:1 contrast on --surface for body/muted copy (Lighthouse a11y). */
+  --muted: color-mix(in srgb, var(--navy) 70%, var(--surface));
   --navy-deep: var(--navy);
   --navy-line: var(--line);
   --gold-light: var(--gold);
@@ -57,8 +58,9 @@ body {
   margin: 0;
   background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-libre), "Franklin Gothic Medium", "Helvetica Neue",
-    Helvetica, sans-serif;
+  font-family:
+    var(--font-libre), "Franklin Gothic Medium", "Helvetica Neue", Helvetica,
+    sans-serif;
   -webkit-font-smoothing: antialiased;
   overflow-y: auto;
   scrollbar-width: none;
@@ -68,7 +70,6 @@ body {
 body::-webkit-scrollbar {
   display: none;
 }
-
 
 @layer base {
   a {
@@ -90,12 +91,14 @@ body::-webkit-scrollbar {
   font-weight: 300;
 }
 
-.nav-primary {
-  transition: gap 150ms ease-out;
+.font-serif.font-thin {
+  font-weight: 100;
 }
 
-.nav-primary:has(.nav-link:hover) {
-  gap: 1.25rem;
+.font-serif.font-bold,
+.font-serif.font-extrabold,
+.font-serif.font-black {
+  font-weight: 900;
 }
 
 .nav-link::after {
@@ -145,6 +148,25 @@ h3.font-serif {
 
 ::selection {
   background: color-mix(in srgb, var(--gold) 35%, transparent);
+}
+
+/* Custom select menu scrollbar: track = canvas/surface, thumb = ink */
+.form-select-menu {
+  scrollbar-width: thin;
+  scrollbar-color: var(--ink) var(--surface);
+}
+
+.form-select-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.form-select-menu::-webkit-scrollbar-track {
+  background: var(--surface);
+}
+
+.form-select-menu::-webkit-scrollbar-thumb {
+  background: var(--ink);
+  border: 2px solid var(--surface);
 }
 
 /* ScrollSmoother pins #smooth-wrapper. The header stays put only if it is
@@ -224,7 +246,9 @@ html.has-smooth-scroll [data-site-header] {
 
 .bridge-cloud {
   opacity: 0.88;
-  filter: drop-shadow(0 8px 18px color-mix(in srgb, var(--navy) 8%, transparent));
+  filter: drop-shadow(
+    0 8px 18px color-mix(in srgb, var(--navy) 8%, transparent)
+  );
 }
 
 @media (prefers-reduced-motion: reduce) {
