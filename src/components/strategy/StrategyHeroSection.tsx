@@ -96,6 +96,9 @@ export function StrategyHeroSection({
     const copyTexts = copy?.querySelectorAll<HTMLElement>(
       "[data-hero-copy-text]",
     );
+    const gridBlocks = Array.from(
+      root.querySelectorAll<HTMLElement>("[data-team-hero-motion]"),
+    );
     const reduce = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     ).matches;
@@ -111,6 +114,10 @@ export function StrategyHeroSection({
         copy.style.clipPath = "none";
       }
       copyTexts?.forEach((el) => {
+        el.style.opacity = "1";
+        el.style.transform = "none";
+      });
+      gridBlocks.forEach((el) => {
         el.style.opacity = "1";
         el.style.transform = "none";
       });
@@ -152,6 +159,33 @@ export function StrategyHeroSection({
               },
             );
           }
+        }
+
+        if (gridBlocks.length) {
+          // Left→right (DOM order) with irregular gaps between blocks.
+          const gridTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: root,
+              start: "top 88%",
+              end: "bottom top",
+              toggleActions: "play reverse play reverse",
+            },
+          });
+          let at = 0.08;
+          gridBlocks.forEach((block, index) => {
+            if (index > 0) at += 0.1 + Math.random() * 0.32;
+            gridTl.fromTo(
+              block,
+              { xPercent: -28, autoAlpha: 0 },
+              {
+                xPercent: 0,
+                autoAlpha: 1,
+                duration: 0.85,
+                ease: "power3.out",
+              },
+              at,
+            );
+          });
         }
 
         if (words?.length && title) {
@@ -238,7 +272,7 @@ export function StrategyHeroSection({
             data-speed="0.7"
             className="pointer-events-none absolute inset-0 z-0 will-change-transform"
           >
-            <div className="absolute inset-0 flex gap-1.5 sm:gap-2 has-[:hover]:[&>*:not(:hover)]:opacity-40">
+            <div className="absolute inset-0 flex flex-col gap-1.5 overflow-hidden sm:flex-row sm:gap-2 has-[:hover]:[&>*:not(:hover)]:opacity-40">
               {backdropImages!.map((image, index) => {
                 const canHoverSwap = Boolean(
                   image.frontSrc && image.frontSrc !== image.src,
@@ -249,17 +283,20 @@ export function StrategyHeroSection({
                   ? image.frontSrc!
                   : image.src;
                 const className =
-                  "group relative h-full min-w-0 min-h-0 flex-1 basis-0 overflow-hidden pointer-events-auto opacity-100 transition-[flex-grow,opacity] duration-300 ease-out hover:flex-[1.2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+                  "group relative h-full min-h-0 min-w-0 flex-1 basis-0 overflow-hidden pointer-events-auto opacity-100 transition-[flex-grow,opacity] duration-300 ease-out hover:flex-[1.35] sm:hover:flex-[1.2] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
                 const photos = (
-                  <>
+                  <div
+                    data-team-hero-motion
+                    className="absolute inset-0 opacity-0 will-change-[transform,opacity]"
+                  >
                     <Image
                       src={image.src}
                       alt=""
                       fill
                       priority={index < 2}
-                      sizes="(max-width: 1200px) 33vw, 400px"
-                      className={`object-cover object-center ${
+                      sizes="(max-width: 639px) 100vw, (max-width: 1200px) 33vw, 400px"
+                      className={`object-cover object-top sm:object-center ${
                         canZoom ? "group-hover:opacity-0" : ""
                       }`}
                     />
@@ -268,29 +305,29 @@ export function StrategyHeroSection({
                         src={hoverSrc}
                         alt=""
                         fill
-                        sizes="(max-width: 1200px) 33vw, 400px"
-                        className="object-cover object-center scale-[1.35] opacity-0 transition-transform duration-500 ease-in-out group-hover:scale-100 group-hover:opacity-100"
+                        sizes="(max-width: 639px) 100vw, (max-width: 1200px) 33vw, 400px"
+                        className="object-cover object-top scale-[1.35] opacity-0 transition-transform duration-500 ease-in-out group-hover:scale-100 group-hover:opacity-100 sm:object-center"
                       />
                     ) : null}
                     <div
                       aria-hidden
-                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[42%] bg-gradient-to-t from-surface from-[15%] via-surface/75 via-[50%] to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 z-[1] h-[55%] bg-gradient-to-t from-surface from-[12%] via-surface/70 via-[48%] to-transparent sm:h-[42%] sm:from-[15%] sm:via-surface/75 sm:via-[50%]"
                     />
                     {showImageLabels && (image.alt || image.role) ? (
-                      <div className="absolute bottom-[10%] left-2 z-10 max-w-[calc(100%-1rem)] sm:left-3">
+                      <div className="absolute bottom-2 left-2 z-10 max-w-[calc(100%-1rem)] sm:bottom-[10%] sm:left-3">
                         {image.alt ? (
-                          <span className="block font-serif text-[14px] leading-snug font-black text-navy sm:text-[16px] md:text-[18px]">
+                          <span className="block font-serif text-[13px] leading-snug font-black text-navy sm:text-[16px] md:text-[18px]">
                             {image.alt}
                           </span>
                         ) : null}
                         {image.role ? (
-                          <span className="mt-1 block text-[11px] font-semibold tracking-wide text-navy/80 sm:text-[12px]">
+                          <span className="mt-0.5 block text-[10px] font-semibold tracking-wide text-navy/80 sm:mt-1 sm:text-[12px]">
                             {image.role}
                           </span>
                         ) : null}
                       </div>
                     ) : null}
-                  </>
+                  </div>
                 );
 
                 if (image.href) {

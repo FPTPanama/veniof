@@ -214,7 +214,7 @@ export function TeamMemberCard({ member, index, total = 4 }: Props) {
     <article
       ref={rootRef}
       id={member.slug}
-      className="grid scroll-mt-28 grid-cols-4 gap-1.5 py-10 sm:gap-2 md:py-14"
+      className="grid scroll-mt-28 grid-cols-1 gap-1.5 py-10 sm:grid-cols-4 sm:gap-2 md:py-14"
     >
       {Array.from({ length: total }, (_, column) => {
         if (column === portraitIndex) {
@@ -222,7 +222,7 @@ export function TeamMemberCard({ member, index, total = 4 }: Props) {
             <div
               key={`portrait-${member.slug}`}
               data-team-block
-              className="relative min-h-[min(72vh,40rem)] overflow-hidden bg-surface opacity-0 will-change-[transform,opacity]"
+              className="relative min-h-[min(52vh,28rem)] overflow-hidden bg-surface opacity-0 will-change-[transform,opacity] max-sm:order-first sm:min-h-[min(72vh,40rem)]"
             >
               <div
                 data-team-portrait-parallax
@@ -234,8 +234,8 @@ export function TeamMemberCard({ member, index, total = 4 }: Props) {
                     src={heroSrc}
                     alt={member.name}
                     fill
-                    sizes="(max-width: 1200px) 25vw, 300px"
-                    className="object-cover object-center"
+                    sizes="(max-width: 639px) 100vw, (max-width: 1200px) 25vw, 300px"
+                    className="object-cover object-top sm:object-center"
                   />
                 ) : (
                   <div className="absolute inset-0 flex items-end justify-center p-4">
