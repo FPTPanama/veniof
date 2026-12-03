@@ -17,7 +17,6 @@ export function SiteFooter({ locale }: Props) {
           <Link
             href={pagePath(locale, "home")}
             className="inline-flex items-center gap-3 md:gap-4"
-            aria-label={site.brandFull}
           >
             <BrandMark size={44} className="shrink-0" />
             <span className="font-logo font-medium text-[28px] leading-none tracking-[0.16em] text-ink">
