@@ -145,7 +145,8 @@ export function HeroGirlBackdrop({
             src={src}
             alt={alt}
             fill
-            priority
+            fetchPriority="high"
+            loading="eager"
             sizes="(max-width: 768px) 68vw, 62vw"
             className={imageClassName}
             aria-hidden
