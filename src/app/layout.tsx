@@ -3,7 +3,12 @@ import { headers } from "next/headers";
 import localFont from "next/font/local";
 import { Gelasio, Libre_Franklin } from "next/font/google";
 import { isLocale } from "@/content";
-import { SITE_NAME, SITE_NAME_FULL, SITE_URL } from "@/lib/seo";
+import {
+  SHARE_IMAGE,
+  SITE_NAME,
+  SITE_NAME_FULL,
+  SITE_URL,
+} from "@/lib/seo";
 import "./globals.css";
 
 const gelasio = Gelasio({
@@ -55,18 +60,11 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    images: [
-      {
-        url: "/share.png",
-        width: 1200,
-        height: 630,
-        alt: SITE_NAME_FULL,
-      },
-    ],
+    images: [SHARE_IMAGE],
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/share.png"],
+    images: [SHARE_IMAGE.url],
   },
   icons: {
     icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
