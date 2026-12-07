@@ -1,8 +1,9 @@
 import type { PageContent } from '../types';
 
 export const page: PageContent = {
-  metaTitle: "VIOF Projects",
-  metaDescription: "A pipeline today. A portfolio as projects close.",
+  metaTitle: "Projects",
+  metaDescription:
+    "A development pipeline today and an operating track record: VIOF’s portfolio as projects close.",
   sections: [
   {
     eyebrow: "Projects",

@@ -1,8 +1,8 @@
 import type { PageContent } from '../types';
 
 export const page: PageContent = {
-  metaTitle: "VIOF Estrategia",
-  metaDescription: "Primero reparar. Luego crecer. Cómo VIOF aborda la recuperación industrial.",
+  metaTitle: "Estrategia",
+  metaDescription: "Primero reparar. Luego crecer. Cómo VIOF aborda la recuperación industrial en Venezuela.",
   sections: [
   {
     eyebrow: "Estrategia",

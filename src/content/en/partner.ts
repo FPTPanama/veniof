@@ -1,9 +1,9 @@
 import type { PageContent, PartnerCopy } from "../types";
 
 export const page: PageContent = {
-  metaTitle: "VIOF Partner with us",
+  metaTitle: "Partner with us",
   metaDescription:
-    "Three conversations we want to have with investors, government and operators.",
+    "Three conversations with investors, government and operators to rebuild infrastructure in Venezuela.",
   sections: [],
 };
 
