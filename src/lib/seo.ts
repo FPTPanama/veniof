@@ -10,7 +10,7 @@ export const SITE_NAME_FULL =
 export const SHARE_IMAGE = {
   url: "/share.jpg",
   width: 2000,
-  height: 1418,
+  height: 1101,
   alt: SITE_NAME_FULL,
 } as const;
 
