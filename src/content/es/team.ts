@@ -1,8 +1,9 @@
 import type { PageContent } from "../types";
 
 export const page: PageContent = {
-  metaTitle: "VIOF Equipo",
-  metaDescription: "Ingenieros, operadores e inversionistas detrás de VIOF.",
+  metaTitle: "Equipo",
+  metaDescription:
+    "Ingenieros, operadores e inversionistas detrás de VIOF: experiencia industrial en Venezuela, EE. UU. y el Caribe.",
   sections: [
     {
       eyebrow: "Equipo",

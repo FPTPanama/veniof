@@ -39,15 +39,18 @@ export function pageMetadata(
   const url = `${SITE_URL}${pagePath(locale, key)}`;
   const ogLocale = locale === "es" ? "es_ES" : "en_US";
   const ogAlternate = locale === "es" ? "en_US" : "es_ES";
+  // Home uses the full brand lockup (no "Inicio" / "Home"); inner pages use template `· VIOF`.
+  const isHome = key === "home";
+  const socialTitle = isHome ? title : `${title} · ${SITE_NAME}`;
 
   return {
-    title,
+    title: isHome ? { absolute: title } : title,
     description,
     alternates: pageAlternates(locale, key),
     openGraph: {
       type: "website",
       siteName: SITE_NAME,
-      title,
+      title: socialTitle,
       description,
       url,
       locale: ogLocale,
@@ -56,7 +59,7 @@ export function pageMetadata(
     },
     twitter: {
       card: "summary_large_image",
-      title,
+      title: socialTitle,
       description,
       images: [SHARE_IMAGE.url],
     },

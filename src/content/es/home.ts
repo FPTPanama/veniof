@@ -1,8 +1,9 @@
 import type { PageContent } from '../types';
 
 export const page: PageContent = {
-  metaTitle: "VIOF Inicio",
-  metaDescription: "VIOF es un fondo de inversión administrado desde EE. UU. que reconstruye la base industrial de Venezuela.",
+  metaTitle: "VIOF | Venezuela Infrastructure Opportunity Fund",
+  metaDescription:
+    "Fondo administrado desde EE. UU. con raíces operativas en Venezuela: reconstruimos la base industrial, de la extracción a la exportación.",
   sections: [
   {
     eyebrow: "Un fondo estadounidense con profundas raíces venezolanas",

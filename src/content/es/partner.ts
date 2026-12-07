@@ -1,9 +1,9 @@
 import type { PageContent, PartnerCopy } from "../types";
 
 export const page: PageContent = {
-  metaTitle: "VIOF Alianzas",
+  metaTitle: "Alianzas",
   metaDescription:
-    "Tres conversaciones que queremos tener con inversionistas, gobierno y operadores.",
+    "Tres conversaciones con inversionistas, gobierno y operadores para reconstruir infraestructura en Venezuela.",
   sections: [],
 };
 

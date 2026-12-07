@@ -1,7 +1,7 @@
 import type { PageContent } from '../types';
 
 export const page: PageContent = {
-  metaTitle: "VIOF Strategy",
+  metaTitle: "Strategy",
   metaDescription: "Repair first. Then grow. How VIOF approaches industrial recovery in Venezuela.",
   sections: [
   {
