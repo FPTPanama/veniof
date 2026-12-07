@@ -6,6 +6,14 @@ export const SITE_NAME = "VIOF";
 export const SITE_NAME_FULL =
   "VIOF | Venezuela Infrastructure Opportunity Fund";
 
+/** Open Graph / Twitter share image (JPG for crawler compatibility). */
+export const SHARE_IMAGE = {
+  url: "/share.jpg",
+  width: 2000,
+  height: 1418,
+  alt: SITE_NAME_FULL,
+} as const;
+
 export function pageAlternates(
   locale: Locale,
   key: PageKey,
@@ -44,20 +52,13 @@ export function pageMetadata(
       url,
       locale: ogLocale,
       alternateLocale: [ogAlternate],
-      images: [
-        {
-          url: "/share.png",
-          width: 1200,
-          height: 630,
-          alt: SITE_NAME_FULL,
-        },
-      ],
+      images: [SHARE_IMAGE],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/share.png"],
+      images: [SHARE_IMAGE.url],
     },
   };
 }
