@@ -1,8 +1,9 @@
 import type { PageContent } from '../types';
 
 export const page: PageContent = {
-  metaTitle: "VIOF Home",
-  metaDescription: "VIOF is a US-managed investment fund rebuilding Venezuela’s industrial backbone.",
+  metaTitle: "VIOF | Venezuela Infrastructure Opportunity Fund",
+  metaDescription:
+    "A US-managed fund with deep Venezuelan operating roots: rebuilding the industrial backbone, from extraction to export.",
   sections: [
   {
     eyebrow: "A US fund with deep Venezuelan roots",

@@ -1,9 +1,9 @@
 import type { PageContent } from "../types";
 
 export const page: PageContent = {
-  metaTitle: "VIOF Proyectos",
+  metaTitle: "Proyectos",
   metaDescription:
-    "Hoy, proyectos en desarrollo. Un portafolio a medida que cierren.",
+    "Pipeline en desarrollo y trayectoria operativa: el portafolio de VIOF a medida que los proyectos cierran.",
   sections: [
     {
       eyebrow: "Proyectos",
